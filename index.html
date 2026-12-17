@@ -7510,7 +7510,8 @@
     function submitRequest() {
       const unitName = currentSession.role === "unit" ? currentSession.name : document.getElementById("reqUnitName").value;
       const unitType = currentSession.role === "unit" ? currentSession.type : document.getElementById("reqUnitType").value;
-      const orderNo = document.getElementById("reqOrderNo").value.trim() || ("ORD-" + Date.now().toString().slice(-5));
+      const orderEl = document.getElementById("reqOrderNo");
+      const orderNo = (orderEl ? orderEl.value.trim() : "") || ("ORD-" + Date.now().toString().slice(-5));
 
       if (!draftItems.length) {
         alert("குறைந்தது ஒரு பொருளையாவது சேர்க்கவும்.");
@@ -7565,7 +7566,8 @@
     function loadRequestIntoPrintForm(reqId = null) {
       let unitName = currentSession && currentSession.role === "unit" ? currentSession.name : document.getElementById("reqUnitName").value;
       let unitType = currentSession && currentSession.role === "unit" ? currentSession.type : document.getElementById("reqUnitType").value;
-      let orderNo = document.getElementById("reqOrderNo").value.trim() || "—";
+      const orderEl = document.getElementById("reqOrderNo");
+      const orderNo = (orderEl ? orderEl.value.trim() : "") || ("ORD-" + Date.now().toString().slice(-5));
       let items = draftItems;
 
       if (reqId) {
