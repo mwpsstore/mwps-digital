@@ -7583,7 +7583,7 @@ if (reqOrderEl) reqOrderEl.value = "";
       let unitName = currentSession && currentSession.role === "unit" ? currentSession.name : document.getElementById("reqUnitName").value;
       let unitType = currentSession && currentSession.role === "unit" ? currentSession.type : document.getElementById("reqUnitType").value;
       const orderEl = document.getElementById("reqOrderNo");
-      const orderNo = (orderEl ? orderEl.value.trim() : "") || ("ORD-" + Date.now().toString().slice(-5));
+      let orderNo = (orderEl ? orderEl.value.trim() : "") || ("ORD-" + Date.now().toString().slice(-5));
       let items = draftItems;
 
       if (reqId) {
