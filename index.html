@@ -7546,7 +7546,8 @@ if (isDuplicate) {
       state.requests.unshift(newReq);
       saveState();
       draftItems = [];
-      document.getElementById("reqOrderNo").value = "";
+     const reqOrderEl = document.getElementById("reqOrderNo");
+if (reqOrderEl) reqOrderEl.value = "";
       renderDraft();
       renderAll();
       alert("✅ கோரிக்கை (" + unitName + ") வெற்றிகரமாகச் சமர்ப்பிக்கப்பட்டது. Order No: " + orderNo);
