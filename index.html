@@ -7622,6 +7622,23 @@ if (reqOrderEl) reqOrderEl.value = "";
       }
       tbody.innerHTML = html;
     }
+function deleteRequest(reqId) {
+  if (!currentSession || currentSession.role !== "keeper") {
+    alert("இந்தச் செயலை Store Keeper மட்டுமே செய்ய முடியும்.");
+    return;
+  }
+
+  const req = state.requests.find(r => r.id === reqId);
+  if (!req) return;
+
+  const ok = confirm(`Order No: ${req.orderNo} (${req.unitName}) கோரிக்கையை நிரந்தரமாக நீக்கவா?`);
+  if (!ok) return;
+
+  state.requests = state.requests.filter(r => r.id !== reqId);
+  saveState();
+  renderAll();
+  alert("🗑️ கோரிக்கை நீக்கப்பட்டது.");
+}
 
     function renderRequests() {
       const visibleReqs = currentSession && currentSession.role === "unit"
