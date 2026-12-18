@@ -7527,7 +7527,17 @@
         items: draftItems.map(x => ({ ...x })),
         status: "நிலுவையில் (Pending)"
       };
+      const isDuplicate = state.requests.some(r =>
+  r.unitName === unitName &&
+  r.status === "நிலுவையில் (Pending)" &&
+  JSON.stringify(r.items) === JSON.stringify(newReq.items) &&
+  (Date.now() - Number(String(r.id).replace("REQ-", "") || 0)) < 15000
+);
 
+if (isDuplicate) {
+  alert("⚠️ இதே கோரிக்கை ஏற்கனவே சமர்ப்பிக்கப்பட்டுள்ளது. மீண்டும் சேர்க்கப்படவில்லை.");
+  return;
+}
       state.requests.unshift(newReq);
       saveState();
       draftItems = [];
