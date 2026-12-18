@@ -7643,9 +7643,8 @@ if (reqOrderEl) reqOrderEl.value = "";
           <td>${r.status}</td>
           <td style="display:flex;gap:6px;flex-wrap:wrap;">
             <button class="secondary" onclick="loadRequestIntoPrintForm('${r.id}')">Print</button>
-            ${currentSession && currentSession.role === "keeper" && r.status.indexOf("வழங்கப்பட்டது") === -1
-              ? `<button class="success" onclick="issueRequest('${r.id}')">வழங்கு (Issue)</button>`
-              : ""}
+                 ${currentSession && currentSession.role === "keeper" && r.status.indexOf("வழங்கப்பட்டது") === -1 ? `<button class="success" onclick="issueRequest('${r.id}')">வழங்கு (Issue)</button>` : ""}
+      ${currentSession && currentSession.role === "keeper" ? `<button type="button" onclick="deleteRequest('${r.id}')" style="background:#b91c1c;color:#fff;border:none;padding:6px 10px;border-radius:6px;cursor:pointer;">நீக்கு</button>` : ""}
           </td>
         </tr>
       `).join("");
