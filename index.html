@@ -7568,23 +7568,45 @@ if (reqOrderEl) reqOrderEl.value = "";
       const req = state.requests.find(r => r.id === reqId);
       if (!req) return;
 
-      const ledgerPage = prompt("இருப்புப் புத்தக பக்க இல (Ledger Page No) உள்ளிடவும்:", "P-01") || "";
-      const today = new Date().toLocaleDateString("ta-LK");
+        const ledgerPage = prompt("இருப்புப் புத்தக பக்க இல (Ledger Page No) உள்ளிடவும்:", "P-01") || "";
+  const today = new Date().toLocaleDateString("ta-LK");
+  let isAdjusted = false;
 
-      req.items.forEach(it => {
-        state.issueLog.unshift({
-          date: today,
-          orderNo: req.orderNo,
-          unitName: req.unitName,
-          item: it.item,
-          requestedQty: it.qty,
-          approvedQty: it.qty,
-          issuedQty: it.qty,
-          ledgerPage
-        });
-      });
+  req.items.forEach(it => {
+    const reqQty = Number(it.qty) || 0;
+    const rawInput = prompt(
+      `${it.item}\nகோரிய அளவு (Requested): ${reqQty}\nவழங்கும் அளவு (Issued Qty) உள்ளிடவும்:`,
+      String(reqQty)
+    );
 
-      req.status = "வழங்கப்பட்டது (Issued)";
+    // Cancel செய்தால் பழைய கோரிய அளவையே வைத்துக்கொள்ளும்
+    let issuedQty = reqQty;
+    if (rawInput !== null && rawInput.trim() !== "") {
+      const parsed = Number(rawInput.trim());
+      if (!Number.isNaN(parsed) && parsed >= 0) {
+        issuedQty = parsed;
+      } else {
+        alert(`${it.item}: செல்லுபடியான எண் இல்லை. கோரிய அளவு (${reqQty}) பயன்படுத்தப்படும்.`);
+      }
+    }
+
+    if (issuedQty !== reqQty) isAdjusted = true;
+
+    state.issueLog.unshift({
+      date: today,
+      orderNo: req.orderNo,
+      unitName: req.unitName,
+      item: it.item,
+      requestedQty: reqQty,
+      approvedQty: issuedQty,
+      issuedQty: issuedQty,
+      ledgerPage
+    });
+  });
+
+  req.status = isAdjusted
+    ? "பகுதி வழங்கப்பட்டது (Partially Issued)"
+    : "வழங்கப்பட்டது (Issued)";
       saveState();
       renderAll();
     }
