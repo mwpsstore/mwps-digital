@@ -7632,26 +7632,43 @@ if (reqOrderEl) reqOrderEl.value = "";
       document.getElementById("pfUnitType").textContent = unitType;
       document.getElementById("pfOrderNo").textContent = orderNo;
       document.getElementById("pfDate").textContent = new Date().toLocaleDateString("ta-LK");
-      renderPrintTable(10, items);
+      renderPrintTable(10, items, orderNo);
       switchTab("printForm");
     }
 
-    function renderPrintTable(totalRows, items) {
-      const tbody = document.getElementById("printRowsBody");
-      let html = "";
-      for (let i = 0; i < totalRows; i++) {
-        const row = items[i];
-        html += `
-          <tr>
-            <td style="text-align:center;font-weight:700;">${i + 1}</td>
-            <td>${row ? row.item : ""}</td>
-            <td style="text-align:center;">${row ? row.qty : ""}</td>
-            <td></td>
-            <td></td>
-            <td></td>
-          </tr>
-        `;
+    function renderPrintTable(totalRows, items, orderNo = "") {
+  const tbody = document.getElementById("printRowsBody");
+  let html = "";
+  for (let i = 0; i < totalRows; i++) {
+    const row = items[i];
+    let approvedQty = "";
+    let issuedQty = "";
+    let ledgerPage = "";
+
+    if (row && orderNo) {
+      const logEntry = (state.issueLog || []).find(
+        entry => entry.orderNo === orderNo && entry.item === row.item
+      );
+      if (logEntry) {
+        approvedQty = logEntry.approvedQty ?? "";
+        issuedQty = logEntry.issuedQty ?? "";
+        ledgerPage = logEntry.ledgerPage || "";
       }
+    }
+
+    html += `
+      <tr>
+        <td style="text-align:center;font-weight:700;">${i + 1}</td>
+        <td>${row ? row.item : ""}</td>
+        <td style="text-align:center;">${row ? row.qty : ""}</td>
+        <td style="text-align:center;">${approvedQty}</td>
+        <td style="text-align:center;">${issuedQty}</td>
+        <td style="text-align:center;">${ledgerPage}</td>
+      </tr>
+    `;
+  }
+  tbody.innerHTML = html;
+}
       tbody.innerHTML = html;
     }
 function deleteRequest(reqId) {
