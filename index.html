@@ -7172,15 +7172,20 @@
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      if (dbRef) {
-        dbRef.set({
-          requests: state.requests,
-          issueLog: state.issueLog,
-          keeperPassword: state.keeperPassword,
-          unitAccounts: state.unitAccounts,
-          visibleSheets: state.visibleSheets
-        }).catch(() => {});
-      }
+  if (dbRef) {
+    const safeUnitAccounts = {};
+    Object.entries(state.unitAccounts || {}).forEach(([k, v]) => {
+      const safeKey = String(k).replace(/[.#$/\[\]]/g, "_");
+      safeUnitAccounts[safeKey] = v;
+    });
+    dbRef.set({
+      requests: state.requests,
+      issueLog: state.issueLog,
+      keeperPassword: state.keeperPassword,
+      unitAccounts: safeUnitAccounts,
+      visibleSheets: state.visibleSheets
+    }).catch(() => {});
+  }
     }
 
     function initFirebaseSync() {
