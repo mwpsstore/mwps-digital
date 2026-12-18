@@ -7665,7 +7665,7 @@ if (reqOrderEl) reqOrderEl.value = "";
         <td style="text-align:center;">${issuedQty}</td>
         <td style="text-align:center;">${ledgerPage}</td>
       </tr>
-    `;
+     tbody.innerHTML = html;
   }
 function deleteRequest(reqId) {
   if (!currentSession || currentSession.role !== "keeper") {
@@ -7872,7 +7872,6 @@ function deleteRequest(reqId) {
       renderIssueLog();
       if (currentSession && currentSession.role === "keeper") renderAdminSettings();
     }
-
     initSelectors();
     initFirebaseSync();
   </script>
