@@ -7675,11 +7675,8 @@ function deleteRequest(reqId) {
 
   const req = state.requests.find(r => r.id === reqId);
   if (!req) return;
-
-  const ok = confirm(`Order No: ${req.orderNo} (${req.unitName}) கோரிக்கையை நிரந்தரமாக நீக்கவா?`);
-
+  const ok = confirm("Order No: " + req.orderNo + " (" + req.unitName + ") கோரிக்கையை நிரந்தரமாக நீக்கவா?");
   if (!ok) return;
-
   state.requests = state.requests.filter(r => r.id !== reqId);
   saveState();
   renderAll();
