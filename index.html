@@ -7139,7 +7139,14 @@
 
     const STORAGE_KEY = "mwps_ims_2026_state_v5";
     let state = loadState();
-    let currentSession = null;
+   let currentSession = (function () {
+  try {
+    const saved = sessionStorage.getItem("mwps_session");
+    return saved ? JSON.parse(saved) : null;
+  } catch (e) {
+    return null;
+  }
+})();
     let draftItems = [];
     let dbRef = null;
 
@@ -7277,6 +7284,7 @@
       if (role === "keeper") {
         if (pass === state.keeperPassword) {
           currentSession = { role: "keeper", name: "Store Keeper", type: "Keeper" };
+          sessionStorage.setItem("mwps_session", JSON.stringify(currentSession));
         } else {
           errEl.textContent = "தவறான Store Keeper கடவுச்சொல்.";
           return;
@@ -7296,6 +7304,7 @@
           return;
         }
         currentSession = { role: "unit", name: unit, type: acc.type };
+        sessionStorage.setItem("mwps_session", JSON.stringify(currentSession));
       }
 
       errEl.textContent = "";
@@ -7333,6 +7342,7 @@
 
     function logoutUser() {
       currentSession = null;
+      sessionStorage.removeItem("mwps_session");
       draftItems = [];
       document.getElementById("portalView").style.display = "none";
       document.getElementById("logoutBtn").style.display = "none";
