@@ -7837,7 +7837,7 @@ a.download = "Issue_Log_" + new Date().toISOString().slice(0, 10) + ".csv";
       state.unitAccounts[unitName].enabled = enabled;
       saveState();
       const msg = document.getElementById("unitPassTableMsg");
-      msg.textContent = `${unitName} — கடவுச்சொல் மற்றும் உரிமை சேமிக்கப்பட்டது!`;
+      msg.textContent = unitName + " - கடவுச்சொல் மற்றும் உரிமை சேமிக்கப்பட்டது!";
       setTimeout(() => msg.textContent = "", 3000);
     }
 
