@@ -7773,16 +7773,16 @@ a.download = "Issue_Log_" + new Date().toISOString().slice(0, 10) + ".csv";
 
       // 1. Sheet visibility checkboxes
       const grid = document.getElementById("sheetVisibilityGrid");
-      grid.innerHTML = ALL_SHEETS.map(sheet => {
-        const checked = state.visibleSheets.includes(sheet) ? "checked" : "";
-        const count = (INITIAL_INVENTORY_DATA[sheet] || []).length;
-        return `
-          <label class="sheet-check-item">
-            <input type="checkbox" class="sheet-vis-cb" value="${sheet}" ${checked} />
-            <span>${sheet} <span style="color:var(--muted);font-weight:400;">(${count})</span></span>
-          </label>
-        `;
-      }).join("");
+     grid.innerHTML = ALL_SHEETS.map(function(sheet) {
+  const checked = state.visibleSheets.includes(sheet) ? "checked" : "";
+  const count = (INITIAL_INVENTORY_DATA[sheet] || []).length;
+  return (
+    '<label class="sheet-check-item">' +
+      '<input type="checkbox" class="sheet-vis-cb" value="' + sheet + '" ' + checked + " />" +
+      "<span>" + sheet + ' <span style="color:var(--muted);font-weight:400;">(' + count + ")</span></span>" +
+    "</label>"
+  );
+}).join("");
 
       // 2. Per-unit accounts table
       const tbody = document.getElementById("unitPasswordsTableBody");
