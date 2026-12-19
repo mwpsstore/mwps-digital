@@ -7691,7 +7691,7 @@ function deleteRequest(reqId) {
       document.getElementById("reqCount").textContent = visibleReqs.length;
       const body = document.getElementById("requestsTableBody");
       if (!visibleReqs.length) {
-        body.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--muted);">கோரிக்கைகள் எதுவும் இல்லை.</td></tr>`;
+       body.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);">கோரிக்கைகள் எதுவும் இல்லை.</td></tr>';
         return;
       }
       body.innerHTML = visibleReqs.map(r => `
