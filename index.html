@@ -7289,7 +7289,8 @@
           errEl.textContent = "தவறான Store Keeper கடவுச்சொல்.";
           return;
         }
-      } else {
+      } 
+      else {
         const acc = state.unitAccounts[unit];
         if (!acc) {
           errEl.textContent = "கிளை / நூலகம் கணக்கு கிடைக்கவில்லை.";
@@ -7327,7 +7328,8 @@
         document.getElementById("reqUnitType").value = currentSession.type;
         populateUnitDropdown();
         document.getElementById("reqUnitName").value = currentSession.name;
-      } else {
+      } 
+      else {
         document.getElementById("lockedUnitBanner").style.display = "none";
         document.getElementById("reqUnitTypeField").style.display = "block";
         document.getElementById("reqUnitNameField").style.display = "block";
