@@ -7787,21 +7787,28 @@ a.download = "Issue_Log_" + new Date().toISOString().slice(0, 10) + ".csv";
       // 2. Per-unit accounts table
       const tbody = document.getElementById("unitPasswordsTableBody");
       const entries = Object.entries(state.unitAccounts);
-      tbody.innerHTML = entries.map(([name, acc], idx) => `
-        <tr>
-          <td>${acc.type}</td>
-          <td><strong>${name}</strong></td>
-          <td><input type="text" id="upass_${idx}" value="${acc.password}" style="padding:5px 8px;width:100%;" /></td>
-          <td>
-            <select id="uen_${idx}" style="padding:5px 8px;width:100%;">
-              <option value="true" ${acc.enabled ? "selected" : ""}>அனுமதி (Active)</option>
-              <option value="false" ${!acc.enabled ? "selected" : ""}>முடக்கம் (Blocked)</option>
-            </select>
-          </td>
-          <td><button class="success" onclick="saveSingleUnitAccount(${idx}, '${name.replace(/'/g, "\'")}')">சேமி</button></td>
-        </tr>
-      `).join("");
-    }
+    tbody.innerHTML = entries.map(function(entry, idx) {
+  const name = entry[0];
+  const acc = entry[1];
+  const enabledTrueSelected = acc.enabled ? " selected" : "";
+  const enabledFalseSelected = !acc.enabled ? " selected" : "";
+
+  return (
+    "<tr>" +
+      "<td>" + acc.type + "</td>" +
+      "<td><strong>" + name + "</strong></td>" +
+      '<td><input type="text" id="upass_' + idx + '" value="' + acc.password + '" style="width:130px;padding:6px 8px;border:1px solid var(--border);border-radius:6px;"></td>' +
+      "<td>" +
+        '<select id="uen_' + idx + '" style="padding:5px 8px;border:1px solid var(--border);border-radius:6px;">' +
+          '<option value="true"' + enabledTrueSelected + ">Active</option>" +
+          '<option value="false"' + enabledFalseSelected + ">Disabled</option>" +
+        "</select>" +
+      "</td>" +
+      '<td><button class="success" onclick="saveSingleAccount(\'' + name + "', " + idx + ')">சேமி</button></td>' +
+    "</tr>"
+  );
+}).join("");
+}
 
     function saveSheetVisibility() {
       const cbs = Array.from(document.querySelectorAll(".sheet-vis-cb"));
