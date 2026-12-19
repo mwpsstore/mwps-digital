@@ -7751,18 +7751,19 @@ body.innerHTML = visibleLog.map(function(l) {
 
     }
 
-    function downloadIssueLogCSV() {
-      const headers = ["திகதி", "கட்டளை இல", "கிளை / நூலகம்", "பொருள் விபரம்", "கோரும் தொகை", "அனுமதிக்கப்பட்ட தொகை", "வழங்கிய தொகை", "இருப்புப் புத்தக பக்க இல"];
-      const rows = state.issueLog.map(l => [l.date, l.orderNo, l.unitName, l.item, l.requestedQty, l.approvedQty, l.issuedQty, l.ledgerPage || ""]);
-      const csvContent = "\uFEFF" + [headers, ...rows]
-        .map(r => r.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(","))
-        .join("\n");
-      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `MWPS_Store_Issue_Log_${new Date().toISOString().slice(0,10)}.csv`;
-      a.click();
+const csvContent = "\uFEFF" + [headers].concat(rows)
+  .map(function(r) {
+    return r.map(function(cell) {
+      return '"' + String(cell == null ? "" : cell).replace(/"/g, '""') + '"';
+    }).join(",");
+  })
+  .join("\n");
+
+const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+const url = URL.createObjectURL(blob);
+const a = document.createElement("a");
+a.href = url;
+a.download = "Issue_Log_" + new Date().toISOString().slice(0, 10) + ".csv";
       URL.revokeObjectURL(url);
     }
 
