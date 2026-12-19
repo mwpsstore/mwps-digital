@@ -7694,20 +7694,34 @@ function deleteRequest(reqId) {
        body.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);">கோரிக்கைகள் எதுவும் இல்லை.</td></tr>';
         return;
       }
-      body.innerHTML = visibleReqs.map(r => `
-        <tr>
-          <td>${r.date}</td>
-          <td><strong>${r.unitName}</strong><br/><span style="font-size:12px;color:var(--muted);">${r.unitType}</span></td>
-          <td>${r.orderNo}</td>
-          <td>${r.items.map(i => `${i.item} (${i.qty})`).join(", ")}</td>
-          <td>${r.status}</td>
-          <td style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button class="secondary" onclick="loadRequestIntoPrintForm('${r.id}')">Print</button>
-                 ${currentSession && currentSession.role === "keeper" && r.status.indexOf("வழங்கப்பட்டது") === -1 ? `<button class="success" onclick="issueRequest('${r.id}')">வழங்கு (Issue)</button>` : ""}
-      ${currentSession && currentSession.role === "keeper" ? `<button type="button" onclick="deleteRequest('${r.id}')" style="background:#b91c1c;color:#fff;border:none;padding:6px 10px;border-radius:6px;cursor:pointer;">நீக்கு</button>` : ""}
-          </td>
-        </tr>
-      `).join("");
+body.innerHTML = visibleReqs.map(function(r) {
+  const itemsText = r.items.map(function(i) {
+    return i.item + " (" + i.qty + ")";
+  }).join(", ");
+
+  const issueBtn = (currentSession && currentSession.role === "keeper" && r.status.indexOf("வழங்கப்பட்டது") === -1)
+    ? '<button class="success" onclick="openIssueModal(\'' + r.id + '\')">வழங்கு</button>'
+    : "";
+
+  const delBtn = (currentSession && currentSession.role === "keeper")
+    ? '<button type="button" onclick="deleteRequest(\'' + r.id + '\')" style="background:#b91c1c;color:#fff;">நீக்கு</button>'
+    : "";
+
+  return (
+    "<tr>" +
+      "<td>" + r.date + "</td>" +
+      "<td><strong>" + r.unitName + "</strong><br><span style=\"font-size:12px;color:var(--muted);\">" + r.unitType + "</span></td>" +
+      "<td>" + r.orderNo + "</td>" +
+      "<td>" + itemsText + "</td>" +
+      "<td>" + r.status + "</td>" +
+      "<td style=\"display:flex;gap:6px;flex-wrap:wrap;\">" +
+        "<button class=\"secondary\" onclick=\"loadRequestIntoPrintForm('" + r.id + "')\">Print</button>" +
+        issueBtn +
+        delBtn +
+      "</td>" +
+    "</tr>"
+  );
+}).join("");
     }
 
     function renderIssueLog() {
