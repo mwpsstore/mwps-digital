@@ -7731,21 +7731,24 @@ body.innerHTML = visibleReqs.map(function(r) {
 
       const body = document.getElementById("issueLogTableBody");
       if (!visibleLog.length) {
-        body.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--muted);">Issue Log பதிவேடுகள் எதுவும் இல்லை.</td></tr>`;
+body.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--muted);">Issue Log பதிவேடுகள் எதுவும் இல்லை.</td></tr>';
         return;
       }
-      body.innerHTML = visibleLog.map(l => `
-        <tr>
-          <td>${l.date}</td>
-          <td>${l.orderNo}</td>
-          <td>${l.unitName}</td>
-          <td>${l.item}</td>
-          <td>${l.requestedQty}</td>
-          <td>${l.approvedQty}</td>
-          <td>${l.issuedQty}</td>
-          <td>${l.ledgerPage || ""}</td>
-        </tr>
-      `).join("");
+body.innerHTML = visibleLog.map(function(l) {
+  return (
+    "<tr>" +
+      "<td>" + l.date + "</td>" +
+      "<td>" + l.orderNo + "</td>" +
+      "<td>" + l.unitName + "</td>" +
+      "<td>" + l.item + "</td>" +
+      "<td>" + l.requestedQty + "</td>" +
+      "<td>" + l.approvedQty + "</td>" +
+      "<td>" + l.issuedQty + "</td>" +
+      "<td>" + (l.ledgerPage || "") + "</td>" +
+    "</tr>"
+  );
+}).join("");
+
     }
 
     function downloadIssueLogCSV() {
