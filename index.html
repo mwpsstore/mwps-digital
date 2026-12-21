@@ -7362,15 +7362,11 @@ body.login-mode .login-card button[type="submit"]:hover {
         syncLoginTheme(true);
 ```[cite: 15]
 
-### 2. உள்நுழைந்த பிறகு (வரி 7348–7351-க்கு மேலே உள்ள function-இல்)
-`portalView.style.display = "block"` (அல்லது `renderAll()`-க்கு முன்/பின்) வரும் இடத்தில் இதைச் சேர்க்கவும்:
 
 ```javascript
   syncLoginTheme(false);
 ```[cite: 15]
 
-### 3. CSS-இல் `#loginView` சேர்க்க வேண்டியது
-முன்பு கொடுத்த `body.login-mode` CSS-இல் `#loginCard`-க்குப் பதிலாக (அல்லது அதனுடன் சேர்த்து) **`#loginView`** என்பதைப் பயன்படுத்தவும்[cite: 13, 15]:
 
 ```css
 body.login-mode #loginView {
