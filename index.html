@@ -7487,7 +7487,7 @@ function renderInventoryTable() {
     if (stockVal === "low" && n > 2) return false;
     if (stockVal === "ok" && n <= 2) return false;
     if (q) {
-      const hay = `${r.name} ${r.code} ${r.sheet}`.toLowerCase();
+      const hay = '${r.name} ${r.code} ${r.sheet}'.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
