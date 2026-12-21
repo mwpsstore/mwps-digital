@@ -7504,8 +7504,10 @@ function renderInventoryTable() {
   tbody.innerHTML = displayList.map((r, i) => {
     const cls = getBalanceClass(r.balance);
     const editCell = keeper
-      ? `<td><button type="button" class="secondary" style="padding:4px 8px;font-size:12px;" data-sheet="${encodeURIComponent(r.sheet)}" data-idx="${r.index - 1}" onclick="openItemModal(`edit`, decodeURIComponent(this.dataset.sheet), Number(this.dataset.idx))">Edit</button></td>`
-      : "";
+      const editCell = keeper
+  ? `<td><button type="button" class="secondary" style="padding:4px 8px;font-size:12px;" data-sheet="${encodeURIComponent(r.sheet)}" data-idx="${r.index - 1}" onclick="openItemModal('edit', decodeURIComponent(this.dataset.sheet), Number(this.dataset.idx))">Edit</button></td>`
+  : "";
+
     return `
       <tr>
         <td>${i + 1}</td>
