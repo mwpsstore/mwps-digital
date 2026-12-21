@@ -7451,6 +7451,11 @@ function saveInventoryItem() {
       balance
     });
   }
+  if (!state.inventoryBalances) state.inventoryBalances = {};
+    state.inventoryBalances[makeInvKey(newSheet, updated)] = balance;
+  if (origSheet && origSheet !== newSheet && existing) {
+  delete state.inventoryBalances[makeInvKey(origSheet, existing)];
+  }
 
   saveState();
   closeItemModal();
