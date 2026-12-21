@@ -104,6 +104,106 @@
     .card { border: 0; padding: 0; margin: 0; }
     .print-sheet { border: 0; padding: 0; max-width: 100%; }
   }
+    /* Login Screen - Dark Ambient Glow Theme */
+body.login-mode {
+  min-height: 100vh;
+  margin: 0;
+  color: #f3f4f8;
+  background-color: #090b12;
+  background-image:
+    radial-gradient(circle at 14% 12%, rgba(109, 40, 217, 0.34) 0%, rgba(109, 40, 217, 0) 34%),
+    radial-gradient(circle at 31% 63%, rgba(190, 24, 93, 0.24) 0%, rgba(190, 24, 93, 0) 32%),
+    radial-gradient(circle at 88% 88%, rgba(2, 132, 199, 0.30) 0%, rgba(2, 132, 199, 0) 36%),
+    linear-gradient(160deg, #0b0d15 0%, #07090f 100%);
+  background-attachment: fixed;
+}
+
+body.login-mode .topbar {
+  background: rgba(15, 18, 28, 0.72) !important;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Login Card (உங்கள் HTML-இல் login card-க்கு id அல்லது class இருந்தால் அதையும் சேர்க்கவும்) */
+body.login-mode #loginCard,
+body.login-mode .login-card,
+body.login-mode .auth-card {
+  width: 100%;
+  max-width: 420px;
+  margin: 48px auto;
+  padding: 36px 32px;
+  border-radius: 18px;
+  background: rgba(24, 26, 36, 0.88) !important;
+  border: 1px solid rgba(255, 255, 255, 0.11) !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65) !important;
+  backdrop-filter: blur(16px);
+  color: #f3f4f8 !important;
+}
+
+body.login-mode #loginCard h1,
+body.login-mode #loginCard h2,
+body.login-mode .login-card h1,
+body.login-mode .login-card h2 {
+  color: #ffffff !important;
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+body.login-mode #loginCard p,
+body.login-mode .login-card p,
+body.login-mode #loginCard label,
+body.login-mode .login-card label {
+  color: #a1a7b8 !important;
+}
+
+body.login-mode #loginCard input,
+body.login-mode #loginCard select,
+body.login-mode .login-card input,
+body.login-mode .login-card select {
+  width: 100%;
+  background: rgba(42, 45, 58, 0.72) !important;
+  color: #f3f4f8 !important;
+  border: 1px solid rgba(255, 255, 255, 0.13) !important;
+  border-radius: 10px;
+  padding: 12px 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.login-mode #loginCard input::placeholder,
+body.login-mode .login-card input::placeholder {
+  color: #7c8294;
+}
+
+body.login-mode #loginCard input:focus,
+body.login-mode #loginCard select:focus,
+body.login-mode .login-card input:focus,
+body.login-mode .login-card select:focus {
+  border-color: rgba(255, 255, 255, 0.34) !important;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08);
+}
+
+/* படத்திலுள்ள "Enter dashboard" போன்ற வெள்ளை Button */
+body.login-mode #loginCard button[type="submit"],
+body.login-mode #loginCard .primary,
+body.login-mode .login-card button[type="submit"],
+body.login-mode .login-card .primary {
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  background: linear-gradient(180deg, #ffffff 0%, #e5e7eb 100%) !important;
+  color: #0b0d14 !important;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.14);
+}
+
+body.login-mode #loginCard button[type="submit"]:hover,
+body.login-mode .login-card button[type="submit"]:hover {
+  background: #ffffff !important;
+}
 </style>
 </head>
 <body>
@@ -7044,7 +7144,9 @@
 })();
     let draftItems = [];
     let dbRef = null;
-
+    function syncLoginTheme(isLoginVisible) {
+  document.body.classList.toggle("login-mode", Boolean(isLoginVisible));
+}
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -7257,6 +7359,67 @@
       document.getElementById("activeUserBadge").style.display = "none";
       document.getElementById("tabSettings").style.display = "none";
       document.getElementById("loginView").style.display = "block";
+        syncLoginTheme(true);
+```[cite: 15]
+
+### 2. உள்நுழைந்த பிறகு (வரி 7348–7351-க்கு மேலே உள்ள function-இல்)
+`portalView.style.display = "block"` (அல்லது `renderAll()`-க்கு முன்/பின்) வரும் இடத்தில் இதைச் சேர்க்கவும்:
+
+```javascript
+  syncLoginTheme(false);
+```[cite: 15]
+
+### 3. CSS-இல் `#loginView` சேர்க்க வேண்டியது
+முன்பு கொடுத்த `body.login-mode` CSS-இல் `#loginCard`-க்குப் பதிலாக (அல்லது அதனுடன் சேர்த்து) **`#loginView`** என்பதைப் பயன்படுத்தவும்[cite: 13, 15]:
+
+```css
+body.login-mode #loginView {
+  width: 100%;
+  max-width: 420px;
+  margin: 48px auto;
+  padding: 36px 32px;
+  border-radius: 18px;
+  background: rgba(24, 26, 36, 0.88) !important;
+  border: 1px solid rgba(255, 255, 255, 0.11) !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65) !important;
+  backdrop-filter: blur(16px);
+  color: #f3f4f8 !important;
+}
+
+body.login-mode #loginView h1,
+body.login-mode #loginView h2,
+body.login-mode #loginView h3,
+body.login-mode #loginView label {
+  color: #f3f4f8 !important;
+}
+
+body.login-mode #loginView input,
+body.login-mode #loginView select {
+  width: 100%;
+  background: rgba(42, 45, 58, 0.72) !important;
+  color: #f3f4f8 !important;
+  border: 1px solid rgba(255, 255, 255, 0.13) !important;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+body.login-mode #loginView button[type="submit"],
+body.login-mode #loginView .primary {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  background: linear-gradient(180deg, #ffffff 0%, #e5e7eb 100%) !important;
+  color: #0b0d14 !important;
+  font-weight: 700;
+}
+```[cite: 13, 15]
+
+### 4. Page Load-இலும் `login-mode` இயக்க
+Search பெட்டியில் `loginView` எனத் தேடி, page load-இல் `loginView.style.display = "block"` இருக்கும் இடத்திலும் `syncLoginTheme(true);` சேர்த்துவிட்டு **Commit changes...** → **`Ctrl + Shift + R`** செய்து பார்க்கவும்[cite: 13, 15].
+
+`loginView` CSS போட்ட பிறகு dark glow card சரியாகத் தெரிகிறதா?
     }
 
     function populateUnitDropdown() {
