@@ -274,6 +274,7 @@
           </p>
         </div>
         <button class="secondary" onclick="exportInventoryCSV()">இருப்புப் பட்டியல் CSV பதிவிறக்கு</button>
+        <button id="btnAddNewItem" style="display:none;" onclick="openItemModal('add')">+ புதிய பொருள் சேர்</button>
       </div>
 
       <div class="row-flex" style="margin-bottom:14px;">
@@ -307,6 +308,7 @@
             <th>பொருளின் விபரம்</th>
             <th style="width:120px;">குறியீடு (Code)</th>
             <th style="width:140px;">கை இருப்பு நிலுவை</th>
+            <th id="invActionHeader" style="width:100px;display:none;">செயல்</th>
           </tr>
         </thead>
         <tbody id="inventoryTableBody"></tbody>
@@ -7984,5 +7986,33 @@ if (reqOrderEl) reqOrderEl.value = "";
     initSelectors();
     initFirebaseSync();
   </script>
+  <!-- Add / Edit Inventory Item Modal -->
+<div id="itemModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:9999;align-items:center;justify-content:center;padding:16px;">
+  <div class="card" style="width:100%;max-width:480px;margin:0;box-shadow:0 12px 30px rgba(0,0,0,0.2);">
+    <h3 id="itemModalTitle" style="margin-top:0;">புதிய பொருள் சேர்</h3>
+    <input type="hidden" id="editItemOrigSheet" />
+    <input type="hidden" id="editItemOrigIndex" />
+    <div class="field" style="margin-bottom:10px;">
+      <label for="modalItemSheet">வகை / Sheet (Category)</label>
+      <select id="modalItemSheet"></select>
+    </div>
+    <div class="field" style="margin-bottom:10px;">
+      <label for="modalItemName">பொருளின் விபரம் (Item Name)</label>
+      <input type="text" id="modalItemName" placeholder="பொருளின் பெயரை உள்ளிடவும்" />
+    </div>
+    <div class="field" style="margin-bottom:10px;">
+      <label for="modalItemCode">குறியீடு (Code)</label>
+      <input type="text" id="modalItemCode" placeholder="உதா: ST-01" />
+    </div>
+    <div class="field" style="margin-bottom:16px;">
+      <label for="modalItemBalance">கை இருப்பு நிலுவை (Balance)</label>
+      <input type="text" id="modalItemBalance" placeholder="உதா: 10 அல்லது 04L" />
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;">
+      <button type="button" class="secondary" onclick="closeItemModal()">ரத்து செய்</button>
+      <button type="button" onclick="saveInventoryItem()">சேமி (Save)</button>
+    </div>
+  </div>
+</div>
 </body>
 </html>
