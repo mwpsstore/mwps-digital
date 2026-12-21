@@ -7526,13 +7526,13 @@ function renderInventoryTable() {
       const headers = ["இல", "வகை / Sheet", "பொருளின் விபரம்", "குறியீடு", "கை இருப்பு"];
       const rows = getFlatInventoryRows(true).map((r, i) => [i + 1, r.sheet, r.name, r.code, r.balance]);
       const csvContent = "\uFEFF" + [headers, ...rows]
-        .map(r => r.map(cell => '"${String(cell ?? "").replace(/"/g, '""')}"').join(","))
+        .map(r => r.map(cell => `"${String(cell ?? "").replace(/"/g, '""')}"`).join(","))
         .join("\n");
       const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = 'MWPS_FR66_Inventory_${new Date().toISOString().slice(0,10)}.csv';
+      a.download = `MWPS_FR66_Inventory_${new Date().toISOString().slice(0,10)}.csv`;
       a.click();
       URL.revokeObjectURL(url);
     }
@@ -7541,7 +7541,7 @@ function renderInventoryTable() {
     function initRequestSheetDropdown() {
       const sheets = getAllowedSheetsForCurrentUser();
       const sel = document.getElementById("reqSheetSelect");
-      sel.innerHTML = sheets.map(s => '<option value="${s}">${s}</option>').join("");
+      sel.innerHTML = sheets.map(s => `<option value="${s}">${s}</option>`).join("");
       populateRequestItemsBySheet();
     }
 
