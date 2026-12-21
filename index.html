@@ -7457,11 +7457,9 @@ function saveInventoryItem() {
   }
   if (!state.inventoryBalances) state.inventoryBalances = {};
     state.inventoryBalances[makeInvKey(newSheet, savedItem)] = balance;
-  if (origSheet && origSheet !== newSheet && existingItem) {
-  delete state.inventoryBalances[makeInvKey(origSheet, existingItem)];
-'''[cite: 17]
+    if (origSheet && origSheet !== newSheet && existingItem) {
+    delete state.inventoryBalances[makeInvKey(origSheet, existingItem)];
   }
-
   saveState();
   closeItemModal();
   renderInventoryTable();
