@@ -7496,7 +7496,7 @@ function renderInventoryTable() {
 
   const tbody = document.getElementById("inventoryTableBody");
   if (!filtered.length) {
-    tbody.innerHTML = '<tr><td colspan="${colSpan}" style="text-align:center;color:var(--muted);">பொருத்தமான இருப்புப் பொருட்கள் எதுவும் கிடைக்கவில்லை.</td></tr>';
+    tbody.innerHTML = `<tr><td colspan="${colSpan}" style="text-align:center;color:var(--muted);">பொருத்தமான இருப்புப் பொருட்கள் எதுவும் கிடைக்கவில்லை.</td></tr>`;
     return;
   }
 
@@ -7504,9 +7504,9 @@ function renderInventoryTable() {
   tbody.innerHTML = displayList.map((r, i) => {
     const cls = getBalanceClass(r.balance);
     const editCell = keeper
-      ? '<td><button type="button" class="secondary" style="padding:4px 8px;font-size:12px;" onclick="openItemModal('edit', '${r.sheet.replace(/'/g, "\\'")}', ${r.index - 1})">Edit</button></td>'
+      ? `<td><button type="button" class="secondary" style="padding:4px 8px;font-size:12px;" data-sheet="${encodeURIComponent(r.sheet)}" data-idx="${r.index - 1}" onclick="openItemModal('edit', decodeURIComponent(this.dataset.sheet), Number(this.dataset.idx))">Edit</button></td>`
       : "";
-    return '
+    return `
       <tr>
         <td>${i + 1}</td>
         <td>${r.sheet}</td>
@@ -7515,9 +7515,9 @@ function renderInventoryTable() {
         <td><span class="pill ${cls}">${r.balance}</span></td>
         ${editCell}
       </tr>
-    ';
+    `;
   }).join("") + (filtered.length > 300
-    ? '<tr><td colspan="${colSpan}" style="text-align:center;color:var(--muted);">முதல் 300 உருப்படிகள் காட்டப்படுகின்றன. மேலும் பார்க்க தேடல் அல்லது Sheet-ஐத் தேர்ந்தெடுக்கவும்.</td></tr>'
+    ? `<tr><td colspan="${colSpan}" style="text-align:center;color:var(--muted);">முதல் 300 உருப்படிகள் காட்டப்படுகின்றன. மேலும் பார்க்க தேடல் அல்லது Sheet-ஐத் தேர்ந்தெடுக்கவும்.</td></tr>'
     : "");
 }
     
