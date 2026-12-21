@@ -7517,8 +7517,9 @@ function renderInventoryTable() {
       </tr>
     `;
   }).join("") + (filtered.length > 300
-    ? `<tr><td colspan="${colSpan}" style="text-align:center;color:var(--muted);">முதல் 300 உருப்படிகள் காட்டப்படுகின்றன. மேலும் பார்க்க தேடல் அல்லது Sheet-ஐத் தேர்ந்தெடுக்கவும்.</td></tr>'
-    : "");
+  ? `<tr><td colspan="${colSpan}" style="text-align:center;color:var(--muted);">முதல் 300 உருப்படிகள் காட்டப்படுகின்றன. மேலும் பார்க்க தேடல் அல்லது Sheet-ஐத் தேர்ந்தெடுக்கவும்.</td></tr>`
+  : ``);
+
 }
     
     function exportInventoryCSV() {
