@@ -7277,7 +7277,7 @@
     function initSelectors() {
       const loginUnitSelect = document.getElementById("loginUnitSelect");
       const allUnits = [...ORG_UNITS["கிளை"], ...ORG_UNITS["நூலகம்"]];
-      loginUnitSelect.innerHTML = allUnits.map(u => `<option value="${u}">${u}</option>`).join("");
+      loginUnitSelect.innerHTML = allUnits.map(u => '<option value="${u}">${u}</option>').join("");
       populateUnitDropdown();
       renderPrintTable(10, []);
       document.getElementById("pfDate").textContent = new Date().toLocaleDateString("ta-LK");
@@ -7369,15 +7369,15 @@
     function populateUnitDropdown() {
       const type = document.getElementById("reqUnitType").value;
       const sel = document.getElementById("reqUnitName");
-      sel.innerHTML = (ORG_UNITS[type] || []).map(u => `<option value="${u}">${u}</option>`).join("");
+      sel.innerHTML = (ORG_UNITS[type] || []).map(u => '<option value="${u}">${u}</option>').join("");
     }
 
     // Inventory Tab Functions
     function initInventoryFilters() {
       const sheets = getAllowedSheetsForCurrentUser();
       const sheetSel = document.getElementById("invSheetFilter");
-      sheetSel.innerHTML = `<option value="ALL">அனைத்து அனுமதிக்கப்பட்ட Sheets (${sheets.length})</option>` +
-        sheets.map(s => `<option value="${s}">${s}</option>`).join("");
+      sheetSel.innerHTML = '<option value="ALL">அனைத்து அனுமதிக்கப்பட்ட Sheets (${sheets.length})</option>' +
+        sheets.map(s => '<option value="${s}">${s}</option>').join("");
       renderInventoryTable();
     }
       function isKeeperLoggedIn() {
@@ -7388,7 +7388,7 @@ function openItemModal(mode, sheet = "", idx = -1) {
   if (!isKeeperLoggedIn()) return;
   const modal = document.getElementById("itemModal");
   const sheetSel = document.getElementById("modalItemSheet");
-  sheetSel.innerHTML = ALL_SHEETS.map(s => `<option value="${s}">${s}</option>`).join("");
+  sheetSel.innerHTML = ALL_SHEETS.map(s => '<option value="${s}">${s}</option>').join("");
 
   document.getElementById("editItemOrigSheet").value = sheet;
   document.getElementById("editItemOrigIndex").value = String(idx);
@@ -7459,7 +7459,7 @@ function saveInventoryItem() {
     state.inventoryBalances[makeInvKey(newSheet, savedItem)] = balance;
   if (origSheet && origSheet !== newSheet && existingItem) {
   delete state.inventoryBalances[makeInvKey(origSheet, existingItem)];
-```[cite: 17]
+'''[cite: 17]
   }
 
   saveState();
@@ -7506,9 +7506,9 @@ function renderInventoryTable() {
   tbody.innerHTML = displayList.map((r, i) => {
     const cls = getBalanceClass(r.balance);
     const editCell = keeper
-      ? `<td><button type="button" class="secondary" style="padding:4px 8px;font-size:12px;" onclick="openItemModal('edit', '${r.sheet.replace(/'/g, "\\'")}', ${r.index - 1})">Edit</button></td>`
+      ? '<td><button type="button" class="secondary" style="padding:4px 8px;font-size:12px;" onclick="openItemModal('edit', '${r.sheet.replace(/'/g, "\\'")}', ${r.index - 1})">Edit</button></td>'
       : "";
-    return `
+    return '
       <tr>
         <td>${i + 1}</td>
         <td>${r.sheet}</td>
@@ -7517,9 +7517,9 @@ function renderInventoryTable() {
         <td><span class="pill ${cls}">${r.balance}</span></td>
         ${editCell}
       </tr>
-    `;
+    ';
   }).join("") + (filtered.length > 300
-    ? `<tr><td colspan="${colSpan}" style="text-align:center;color:var(--muted);">முதல் 300 உருப்படிகள் காட்டப்படுகின்றன. மேலும் பார்க்க தேடல் அல்லது Sheet-ஐத் தேர்ந்தெடுக்கவும்.</td></tr>`
+    ? '<tr><td colspan="${colSpan}" style="text-align:center;color:var(--muted);">முதல் 300 உருப்படிகள் காட்டப்படுகின்றன. மேலும் பார்க்க தேடல் அல்லது Sheet-ஐத் தேர்ந்தெடுக்கவும்.</td></tr>'
     : "");
 }
     
@@ -7527,13 +7527,13 @@ function renderInventoryTable() {
       const headers = ["இல", "வகை / Sheet", "பொருளின் விபரம்", "குறியீடு", "கை இருப்பு"];
       const rows = getFlatInventoryRows(true).map((r, i) => [i + 1, r.sheet, r.name, r.code, r.balance]);
       const csvContent = "\uFEFF" + [headers, ...rows]
-        .map(r => r.map(cell => `"${String(cell ?? "").replace(/"/g, '""')}"`).join(","))
+        .map(r => r.map(cell => '"${String(cell ?? "").replace(/"/g, '""')}"').join(","))
         .join("\n");
       const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `MWPS_FR66_Inventory_${new Date().toISOString().slice(0,10)}.csv`;
+      a.download = 'MWPS_FR66_Inventory_${new Date().toISOString().slice(0,10)}.csv';
       a.click();
       URL.revokeObjectURL(url);
     }
@@ -7542,7 +7542,7 @@ function renderInventoryTable() {
     function initRequestSheetDropdown() {
       const sheets = getAllowedSheetsForCurrentUser();
       const sel = document.getElementById("reqSheetSelect");
-      sel.innerHTML = sheets.map(s => `<option value="${s}">${s}</option>`).join("");
+      sel.innerHTML = sheets.map(s => '<option value="${s}">${s}</option>').join("");
       populateRequestItemsBySheet();
     }
 
@@ -7551,8 +7551,8 @@ function renderInventoryTable() {
       const list = INITIAL_INVENTORY_DATA[sheet] || [];
       const itemSel = document.getElementById("reqItemSelect");
       itemSel.innerHTML = list.map((it, idx) => {
-        const codePart = it.code ? ` [${it.code}]` : "";
-        return `<option value="${idx}">${it.name}${codePart} — இருப்பு: ${it.balance}</option>`;
+        const codePart = it.code ? ' [${it.code}]' : "";
+        return '<option value="${idx}">${it.name}${codePart} — இருப்பு: ${it.balance}</option>';
       }).join("");
       updateSelectedStockInfo();
     }
@@ -7585,7 +7585,7 @@ function renderInventoryTable() {
       if (maxStock <= 0) {
         warnEl.textContent = "எச்சரிக்கை: இந்தப் பொருளின் கை இருப்பு பூஜ்ஜியம் (0). கோரிக்கை சேர்க்க இயலாது.";
       } else if (qty > maxStock) {
-        warnEl.textContent = `எச்சரிக்கை: நீங்கள் கோரும் அளவு (${qty}) கை இருப்பை (${item.balance}) விட அதிகம்!`;
+        warnEl.textContent = 'எச்சரிக்கை: நீங்கள் கோரும் அளவு (${qty}) கை இருப்பை (${item.balance}) விட அதிகம்!';
       } else {
         warnEl.textContent = "";
       }
@@ -7598,11 +7598,11 @@ function renderInventoryTable() {
 
       const maxStock = parseNumericBalance(itemObj.balance);
       if (qty > maxStock) {
-        alert(`கை இருப்பு நிலுவை ${itemObj.balance} மட்டுமே! அதைவிட அதிகமான எண்ணிக்கை (${qty}) கோர முடியாது.`);
+        alert('கை இருப்பு நிலுவை ${itemObj.balance} மட்டுமே! அதைவிட அதிகமான எண்ணிக்கை (${qty}) கோர முடியாது.');
         return;
       }
 
-      const label = `${itemObj.name}${itemObj.code ? " [" + itemObj.code + "]" : ""}`;
+      const label = '${itemObj.name}${itemObj.code ? " [" + itemObj.code + "]" : ""}';
       draftItems.push({
         sheet: itemObj.sheet,
         item: label,
@@ -7620,10 +7620,10 @@ function renderInventoryTable() {
     function renderDraft() {
       const body = document.getElementById("draftItemsBody");
       if (!draftItems.length) {
-        body.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--muted);">பொருட்கள் எதுவும் சேர்க்கப்படவில்லை.</td></tr>`;
+        body.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);">பொருட்கள் எதுவும் சேர்க்கப்படவில்லை.</td></tr>';
         return;
       }
-      body.innerHTML = draftItems.map((d, i) => `
+      body.innerHTML = draftItems.map((d, i) => '
         <tr>
           <td>${i + 1}</td>
           <td>${d.sheet}</td>
@@ -7632,7 +7632,7 @@ function renderInventoryTable() {
           <td><strong>${d.qty}</strong></td>
           <td><button type="button" class="danger" onclick="removeDraftItem(${i})">நீக்கு</button></td>
         </tr>
-      `).join("");
+      ').join("");
     }
 
     function submitRequest() {
@@ -7717,7 +7717,7 @@ if (reqOrderEl) reqOrderEl.value = "";
       for (const sheet of sheetsToSearch) {
         const list = INITIAL_INVENTORY_DATA[sheet] || [];
         const match = list.find(inv => {
-          const label = `${inv.name}${inv.code ? " [" + inv.code + "]" : ""}`;
+          const label = '${inv.name}${inv.code ? " [" + inv.code + "]" : ""}';
           return label === itemLabel || inv.name === itemLabel;
         });
         if (match) {
@@ -7744,7 +7744,7 @@ if (reqOrderEl) reqOrderEl.value = "";
     const ledgerPage = codeMatch ? codeMatch[1].trim() : "";
     const reqQty = Number(it.qty) || 0;
     const rawInput = prompt(
-      `${it.item}\nகோரிய அளவு (Requested): ${reqQty}\nவழங்கும் அளவு (Issued Qty) உள்ளிடவும்:`,
+      '${it.item}\nகோரிய அளவு (Requested): ${reqQty}\nவழங்கும் அளவு (Issued Qty) உள்ளிடவும்:',
       String(reqQty)
     );
 
@@ -7755,7 +7755,7 @@ if (reqOrderEl) reqOrderEl.value = "";
       if (!Number.isNaN(parsed) && parsed >= 0) {
         issuedQty = parsed;
       } else {
-        alert(`${it.item}: செல்லுபடியான எண் இல்லை. கோரிய அளவு (${reqQty}) பயன்படுத்தப்படும்.`);
+        alert('${it.item}: செல்லுபடியான எண் இல்லை. கோரிய அளவு (${reqQty}) பயன்படுத்தப்படும்.');
       }
     }
 
