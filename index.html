@@ -8,7 +8,7 @@
     :root {
       --primary: #0f4c81;
       --primary-dark: #093256;
-      --accent: #0d9488;
+      --accent: #0d9488;function saveInventoryItem
       --bg: #f1f5f9;
       --card: #ffffff;
       --text: #0f172a;
@@ -7433,28 +7433,33 @@ function saveInventoryItem() {
 
   if (!INITIAL_INVENTORY_DATA[newSheet]) INITIAL_INVENTORY_DATA[newSheet] = [];
 
+   let savedItem = null;
+  let existingItem = null;
+
   if (origSheet && origIdx >= 0 && INITIAL_INVENTORY_DATA[origSheet] && INITIAL_INVENTORY_DATA[origSheet][origIdx]) {
-    const existing = INITIAL_INVENTORY_DATA[origSheet][origIdx];
-    const updated = { ...existing, name, code, balance };
+    existingItem = INITIAL_INVENTORY_DATA[origSheet][origIdx];
+    savedItem = { ...existingItem, name, code, balance };
     if (origSheet === newSheet) {
-      INITIAL_INVENTORY_DATA[origSheet][origIdx] = updated;
+      INITIAL_INVENTORY_DATA[origSheet][origIdx] = savedItem;
     } else {
       INITIAL_INVENTORY_DATA[origSheet].splice(origIdx, 1);
-      updated.sno = String(INITIAL_INVENTORY_DATA[newSheet].length + 1);
-      INITIAL_INVENTORY_DATA[newSheet].push(updated);
+      savedItem.sno = String(INITIAL_INVENTORY_DATA[newSheet].length + 1);
+      INITIAL_INVENTORY_DATA[newSheet].push(savedItem);
     }
   } else {
-    INITIAL_INVENTORY_DATA[newSheet].push({
+    savedItem = {
       sno: String(INITIAL_INVENTORY_DATA[newSheet].length + 1),
       name,
       code,
       balance
-    });
+    };
+    INITIAL_INVENTORY_DATA[newSheet].push(savedItem);
   }
   if (!state.inventoryBalances) state.inventoryBalances = {};
-    state.inventoryBalances[makeInvKey(newSheet, updated)] = balance;
-  if (origSheet && origSheet !== newSheet && existing) {
-  delete state.inventoryBalances[makeInvKey(origSheet, existing)];
+    state.inventoryBalances[makeInvKey(newSheet, savedItem)] = balance;
+  if (origSheet && origSheet !== newSheet && existingItem) {
+  delete state.inventoryBalances[makeInvKey(origSheet, existingItem)];
+```[cite: 17]
   }
 
   saveState();
