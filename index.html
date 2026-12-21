@@ -256,12 +256,12 @@
   <!-- Main Portal -->
   <main id="portalView" class="container" style="display:none;">
     <div class="tabs no-print">
-      <button id="tabInventory" onclick="switchTab('inventory')">இருப்புப் பொருட்கள் (Inventory)</button>
-      <button id="tabReqForm" class="active" onclick="switchTab('reqForm')">பொருள் கோரிக்கை (Request Form)</button>
-      <button id="tabRequests" onclick="switchTab('requests')">கோரிக்கைகள் (<span id="reqCount">0</span>)</button>
-      <button id="tabIssueLog" onclick="switchTab('issueLog')">Issue Log &amp; பதிவிறக்கம்</button>
-      <button id="tabPrintForm" onclick="switchTab('printForm')">படிவம் அச்சிடு (Print Form)</button>
-      <button id="tabSettings" style="display:none;" onclick="switchTab('settings')">அமைப்புகள் &amp; கடவுச்சொல் (Admin)</button>
+      <button id="tabInventory" onclick="switchTab(`inventory`)">இருப்புப் பொருட்கள் (Inventory)</button>
+      <button id="tabReqForm" class="active" onclick="switchTab(`reqForm`)">பொருள் கோரிக்கை (Request Form)</button>
+      <button id="tabRequests" onclick="switchTab(`requests`)">கோரிக்கைகள் (<span id="reqCount">0</span>)</button>
+      <button id="tabIssueLog" onclick="switchTab(`issueLog`)">Issue Log &amp; பதிவிறக்கம்</button>
+      <button id="tabPrintForm" onclick="switchTab(`printForm`)">படிவம் அச்சிடு (Print Form)</button>
+      <button id="tabSettings" style="display:none;" onclick="switchTab(`settings`)">அமைப்புகள் &amp; கடவுச்சொல் (Admin)</button>
     </div>
 
     <!-- Tab 0: Inventory Stock View -->
@@ -274,7 +274,7 @@
           </p>
         </div>
         <button class="secondary" onclick="exportInventoryCSV()">இருப்புப் பட்டியல் CSV பதிவிறக்கு</button>
-        <button id="btnAddNewItem" style="display:none;" onclick="openItemModal('add')">+ புதிய பொருள் சேர்</button>
+        <button id="btnAddNewItem" style="display:none;" onclick="openItemModal(`add`)">+ புதிய பொருள் சேர்</button>
       </div>
 
       <div class="row-flex" style="margin-bottom:14px;">
@@ -1065,7 +1065,7 @@
             },
             {
                   "sno": "16",
-                  "name": "File Holder 3''",
+                  "name": "File Holder 3``",
                   "code": "SR-47",
                   "balance": 11
             },
@@ -1655,7 +1655,7 @@
             },
             {
                   "sno": "14",
-                  "name": "[Office] Iron chain 2' (1S)",
+                  "name": "[Office] Iron chain 2` (1S)",
                   "code": "29-1",
                   "balance": 1
             },
@@ -1753,7 +1753,7 @@
       "UNSERVICEABLE": [
             {
                   "sno": "1",
-                  "name": "Wooden Frame 8'*6",
+                  "name": "Wooden Frame 8`*6",
                   "code": "7-1",
                   "balance": 2
             },
@@ -3085,13 +3085,13 @@
       "Office": [
             {
                   "sno": "1",
-                  "name": "Aluminiyam Ledder 8'",
+                  "name": "Aluminiyam Ledder 8`",
                   "code": "1-1",
                   "balance": 1
             },
             {
                   "sno": "2",
-                  "name": "Almirah steel 6*3'",
+                  "name": "Almirah steel 6*3`",
                   "code": "1-2",
                   "balance": 6
             },
@@ -3217,7 +3217,7 @@
             },
             {
                   "sno": "23",
-                  "name": "Brass Lamp 6'",
+                  "name": "Brass Lamp 6`",
                   "code": "5-2",
                   "balance": 1
             },
@@ -3265,13 +3265,13 @@
             },
             {
                   "sno": "31",
-                  "name": "Com plier 8''",
+                  "name": "Com plier 8``",
                   "code": "6-4",
                   "balance": 1
             },
             {
                   "sno": "32",
-                  "name": "Cutting plier 7''",
+                  "name": "Cutting plier 7``",
                   "code": "6-5",
                   "balance": 1
             },
@@ -3283,7 +3283,7 @@
             },
             {
                   "sno": "34",
-                  "name": "Cutting Plaier 7.5''",
+                  "name": "Cutting Plaier 7.5``",
                   "code": "7-3",
                   "balance": 1
             },
@@ -3553,13 +3553,13 @@
             },
             {
                   "sno": "79",
-                  "name": "Computer Moniter Dell 19''",
+                  "name": "Computer Moniter Dell 19``",
                   "code": "13-1",
                   "balance": 3
             },
             {
                   "sno": "80",
-                  "name": "Computer Moniter 19''",
+                  "name": "Computer Moniter 19``",
                   "code": "13-3",
                   "balance": 2
             },
@@ -3577,7 +3577,7 @@
             },
             {
                   "sno": "83",
-                  "name": "Computer Moniter LCD HP 18.5''",
+                  "name": "Computer Moniter LCD HP 18.5``",
                   "code": "13-6",
                   "balance": 1
             },
@@ -3709,7 +3709,7 @@
             },
             {
                   "sno": "105",
-                  "name": "Cubboard Steeel 6'x3'x18'",
+                  "name": "Cubboard Steeel 6`x3`x18`",
                   "code": "16-3",
                   "balance": 3
             },
@@ -3727,7 +3727,7 @@
             },
             {
                   "sno": "108",
-                  "name": "Cutter (snips)10''",
+                  "name": "Cutter (snips)10``",
                   "code": "16-7",
                   "balance": 1
             },
@@ -3841,7 +3841,7 @@
             },
             {
                   "sno": "127",
-                  "name": "Display Box woodand glass 6'x4'",
+                  "name": "Display Box woodand glass 6`x4`",
                   "code": "19-6",
                   "balance": 1
             },
@@ -3859,7 +3859,7 @@
             },
             {
                   "sno": "130",
-                  "name": "DVR 16'",
+                  "name": "DVR 16`",
                   "code": "20-1",
                   "balance": 1
             },
@@ -3907,7 +3907,7 @@
             },
             {
                   "sno": "138",
-                  "name": "Smart TV 55''",
+                  "name": "Smart TV 55``",
                   "code": "20-9",
                   "balance": 1
             },
@@ -4279,13 +4279,13 @@
             },
             {
                   "sno": "200",
-                  "name": "Harmmer 021b (BP)'",
+                  "name": "Harmmer 021b (BP)`",
                   "code": "28-4",
                   "balance": 1
             },
             {
                   "sno": "201",
-                  "name": "2\" Hose Roll (100')",
+                  "name": "2\" Hose Roll (100`)",
                   "code": "28-5",
                   "balance": 1
             },
@@ -4303,7 +4303,7 @@
             },
             {
                   "sno": "204",
-                  "name": "Hose 1'' 50 '",
+                  "name": "Hose 1`` 50 `",
                   "code": "28-8",
                   "balance": 1
             },
@@ -4315,7 +4315,7 @@
             },
             {
                   "sno": "206",
-                  "name": "Iron chain 2' (1S)",
+                  "name": "Iron chain 2` (1S)",
                   "code": "29-1",
                   "balance": 1
             },
@@ -4333,7 +4333,7 @@
             },
             {
                   "sno": "209",
-                  "name": "Hose 2'' Roll",
+                  "name": "Hose 2`` Roll",
                   "code": "29-5",
                   "balance": 1
             },
@@ -5071,7 +5071,7 @@
             },
             {
                   "sno": "332",
-                  "name": "Screw driver 12''plat",
+                  "name": "Screw driver 12``plat",
                   "code": "48-5",
                   "balance": 1
             },
@@ -5443,7 +5443,7 @@
             },
             {
                   "sno": "394",
-                  "name": "Water Hose 1\" 200'",
+                  "name": "Water Hose 1\" 200`",
                   "code": "58-1",
                   "balance": 1
             },
@@ -6277,7 +6277,7 @@
             },
             {
                   "sno": "533",
-                  "name": "LED Moniter 20'' del cn OMN PH2 FCCOO21D",
+                  "name": "LED Moniter 20`` del cn OMN PH2 FCCOO21D",
                   "code": "82-2",
                   "balance": 1
             },
@@ -6523,7 +6523,7 @@
             },
             {
                   "sno": "574",
-                  "name": "Com plier 8''",
+                  "name": "Com plier 8``",
                   "code": "88-4",
                   "balance": 4
             },
@@ -6547,7 +6547,7 @@
             },
             {
                   "sno": "578",
-                  "name": "Wrench 15''adjustable",
+                  "name": "Wrench 15``adjustable",
                   "code": "88-8",
                   "balance": 1
             },
@@ -6913,7 +6913,7 @@
             },
             {
                   "sno": "639",
-                  "name": "Smart TV 43''",
+                  "name": "Smart TV 43``",
                   "code": "96-5",
                   "balance": 1
             },
@@ -7277,7 +7277,7 @@
     function initSelectors() {
       const loginUnitSelect = document.getElementById("loginUnitSelect");
       const allUnits = [...ORG_UNITS["கிளை"], ...ORG_UNITS["நூலகம்"]];
-      loginUnitSelect.innerHTML = allUnits.map(u => '<option value="${u}">${u}</option>').join("");
+      loginUnitSelect.innerHTML = allUnits.map(u => `<option value="${u}">${u}</option>`).join("");
       populateUnitDropdown();
       renderPrintTable(10, []);
       document.getElementById("pfDate").textContent = new Date().toLocaleDateString("ta-LK");
@@ -7369,15 +7369,15 @@
     function populateUnitDropdown() {
       const type = document.getElementById("reqUnitType").value;
       const sel = document.getElementById("reqUnitName");
-      sel.innerHTML = (ORG_UNITS[type] || []).map(u => '<option value="${u}">${u}</option>').join("");
+      sel.innerHTML = (ORG_UNITS[type] || []).map(u => `<option value="${u}">${u}</option>`).join("");
     }
 
     // Inventory Tab Functions
     function initInventoryFilters() {
       const sheets = getAllowedSheetsForCurrentUser();
       const sheetSel = document.getElementById("invSheetFilter");
-      sheetSel.innerHTML = '<option value="ALL">அனைத்து அனுமதிக்கப்பட்ட Sheets (${sheets.length})</option>' +
-        sheets.map(s => '<option value="${s}">${s}</option>').join("");
+      sheetSel.innerHTML = `<option value="ALL">அனைத்து அனுமதிக்கப்பட்ட Sheets (${sheets.length})</option>` +
+        sheets.map(s => `<option value="${s}">${s}</option>`).join("");
       renderInventoryTable();
     }
       function isKeeperLoggedIn() {
@@ -7388,7 +7388,7 @@ function openItemModal(mode, sheet = "", idx = -1) {
   if (!isKeeperLoggedIn()) return;
   const modal = document.getElementById("itemModal");
   const sheetSel = document.getElementById("modalItemSheet");
-  sheetSel.innerHTML = ALL_SHEETS.map(s => '<option value="${s}">${s}</option>').join("");
+  sheetSel.innerHTML = ALL_SHEETS.map(s => `<option value="${s}">${s}</option>`).join("");
 
   document.getElementById("editItemOrigSheet").value = sheet;
   document.getElementById("editItemOrigIndex").value = String(idx);
@@ -7485,7 +7485,7 @@ function renderInventoryTable() {
     if (stockVal === "low" && n > 2) return false;
     if (stockVal === "ok" && n <= 2) return false;
     if (q) {
-      const hay = '${r.name} ${r.code} ${r.sheet}'.toLowerCase();
+      const hay = `${r.name} ${r.code} ${r.sheet}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -7504,7 +7504,7 @@ function renderInventoryTable() {
   tbody.innerHTML = displayList.map((r, i) => {
     const cls = getBalanceClass(r.balance);
     const editCell = keeper
-      ? `<td><button type="button" class="secondary" style="padding:4px 8px;font-size:12px;" data-sheet="${encodeURIComponent(r.sheet)}" data-idx="${r.index - 1}" onclick="openItemModal('edit', decodeURIComponent(this.dataset.sheet), Number(this.dataset.idx))">Edit</button></td>`
+      ? `<td><button type="button" class="secondary" style="padding:4px 8px;font-size:12px;" data-sheet="${encodeURIComponent(r.sheet)}" data-idx="${r.index - 1}" onclick="openItemModal(`edit`, decodeURIComponent(this.dataset.sheet), Number(this.dataset.idx))">Edit</button></td>`
       : "";
     return `
       <tr>
@@ -7526,7 +7526,7 @@ function renderInventoryTable() {
       const headers = ["இல", "வகை / Sheet", "பொருளின் விபரம்", "குறியீடு", "கை இருப்பு"];
       const rows = getFlatInventoryRows(true).map((r, i) => [i + 1, r.sheet, r.name, r.code, r.balance]);
       const csvContent = "\uFEFF" + [headers, ...rows]
-        .map(r => r.map(cell => `"${String(cell ?? "").replace(/"/g, '""')}"`).join(","))
+        .map(r => r.map(cell => `"${String(cell ?? "").replace(/"/g, `""`)}"`).join(","))
         .join("\n");
       const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
@@ -7550,8 +7550,8 @@ function renderInventoryTable() {
       const list = INITIAL_INVENTORY_DATA[sheet] || [];
       const itemSel = document.getElementById("reqItemSelect");
       itemSel.innerHTML = list.map((it, idx) => {
-        const codePart = it.code ? ' [${it.code}]' : "";
-        return '<option value="${idx}">${it.name}${codePart} — இருப்பு: ${it.balance}</option>';
+        const codePart = it.code ? ` [${it.code}]` : "";
+        return `<option value="${idx}">${it.name}${codePart} — இருப்பு: ${it.balance}</option>`;
       }).join("");
       updateSelectedStockInfo();
     }
@@ -7584,7 +7584,7 @@ function renderInventoryTable() {
       if (maxStock <= 0) {
         warnEl.textContent = "எச்சரிக்கை: இந்தப் பொருளின் கை இருப்பு பூஜ்ஜியம் (0). கோரிக்கை சேர்க்க இயலாது.";
       } else if (qty > maxStock) {
-        warnEl.textContent = 'எச்சரிக்கை: நீங்கள் கோரும் அளவு (${qty}) கை இருப்பை (${item.balance}) விட அதிகம்!';
+        warnEl.textContent = `எச்சரிக்கை: நீங்கள் கோரும் அளவு (${qty}) கை இருப்பை (${item.balance}) விட அதிகம்!`;
       } else {
         warnEl.textContent = "";
       }
@@ -7597,11 +7597,11 @@ function renderInventoryTable() {
 
       const maxStock = parseNumericBalance(itemObj.balance);
       if (qty > maxStock) {
-        alert('கை இருப்பு நிலுவை ${itemObj.balance} மட்டுமே! அதைவிட அதிகமான எண்ணிக்கை (${qty}) கோர முடியாது.');
+        alert(`கை இருப்பு நிலுவை ${itemObj.balance} மட்டுமே! அதைவிட அதிகமான எண்ணிக்கை (${qty}) கோர முடியாது.`);
         return;
       }
 
-      const label = '${itemObj.name}${itemObj.code ? " [" + itemObj.code + "]" : ""}';
+      const label = `${itemObj.name}${itemObj.code ? " [" + itemObj.code + "]" : ""}`;
       draftItems.push({
         sheet: itemObj.sheet,
         item: label,
@@ -7619,10 +7619,10 @@ function renderInventoryTable() {
     function renderDraft() {
       const body = document.getElementById("draftItemsBody");
       if (!draftItems.length) {
-        body.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);">பொருட்கள் எதுவும் சேர்க்கப்படவில்லை.</td></tr>';
+        body.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--muted);">பொருட்கள் எதுவும் சேர்க்கப்படவில்லை.</td></tr>`;
         return;
       }
-      body.innerHTML = draftItems.map((d, i) => '
+      body.innerHTML = draftItems.map((d, i) => `
         <tr>
           <td>${i + 1}</td>
           <td>${d.sheet}</td>
@@ -7631,7 +7631,7 @@ function renderInventoryTable() {
           <td><strong>${d.qty}</strong></td>
           <td><button type="button" class="danger" onclick="removeDraftItem(${i})">நீக்கு</button></td>
         </tr>
-      ').join("");
+      `).join("");
     }
 
     function submitRequest() {
@@ -7716,7 +7716,7 @@ if (reqOrderEl) reqOrderEl.value = "";
       for (const sheet of sheetsToSearch) {
         const list = INITIAL_INVENTORY_DATA[sheet] || [];
         const match = list.find(inv => {
-          const label = '${inv.name}${inv.code ? " [" + inv.code + "]" : ""}';
+          const label = `${inv.name}${inv.code ? " [" + inv.code + "]" : ""}`;
           return label === itemLabel || inv.name === itemLabel;
         });
         if (match) {
@@ -7743,7 +7743,7 @@ if (reqOrderEl) reqOrderEl.value = "";
     const ledgerPage = codeMatch ? codeMatch[1].trim() : "";
     const reqQty = Number(it.qty) || 0;
     const rawInput = prompt(
-      '${it.item}\nகோரிய அளவு (Requested): ${reqQty}\nவழங்கும் அளவு (Issued Qty) உள்ளிடவும்:',
+      `${it.item}\nகோரிய அளவு (Requested): ${reqQty}\nவழங்கும் அளவு (Issued Qty) உள்ளிடவும்:`,
       String(reqQty)
     );
 
@@ -7754,7 +7754,7 @@ if (reqOrderEl) reqOrderEl.value = "";
       if (!Number.isNaN(parsed) && parsed >= 0) {
         issuedQty = parsed;
       } else {
-        alert('${it.item}: செல்லுபடியான எண் இல்லை. கோரிய அளவு (${reqQty}) பயன்படுத்தப்படும்.');
+        alert(`${it.item}: செல்லுபடியான எண் இல்லை. கோரிய அளவு (${reqQty}) பயன்படுத்தப்படும்.`);
       }
     }
 
@@ -7835,12 +7835,12 @@ if (reqOrderEl) reqOrderEl.value = "";
 
         html +=
           "<tr>" +
-            '<td style="text-align:center;font-weight:700;">' + (i + 1) + "</td>" +
+            `<td style="text-align:center;font-weight:700;">` + (i + 1) + "</td>" +
             "<td>" + (row ? row.item : "") + "</td>" +
-            '<td style="text-align:center;">' + (row ? row.qty : "") + "</td>" +
-            '<td style="text-align:center;">' + approvedQty + "</td>" +
-            '<td style="text-align:center;">' + issuedQty + "</td>" +
-            '<td style="text-align:center;">' + ledgerPage + "</td>" +
+            `<td style="text-align:center;">` + (row ? row.qty : "") + "</td>" +
+            `<td style="text-align:center;">` + approvedQty + "</td>" +
+            `<td style="text-align:center;">` + issuedQty + "</td>" +
+            `<td style="text-align:center;">` + ledgerPage + "</td>" +
           "</tr>";
       }
       tbody.innerHTML = html;
@@ -7870,7 +7870,7 @@ if (reqOrderEl) reqOrderEl.value = "";
       document.getElementById("reqCount").textContent = visibleReqs.length;
       const body = document.getElementById("requestsTableBody");
       if (!visibleReqs.length) {
-        body.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);">கோரிக்கைகள் எதுவும் இல்லை.</td></tr>';
+        body.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--muted);">கோரிக்கைகள் எதுவும் இல்லை.</td></tr>`;
         return;
       }
       body.innerHTML = visibleReqs.map(function(r) {
@@ -7879,11 +7879,11 @@ if (reqOrderEl) reqOrderEl.value = "";
         }).join(", ");
 
         const issueBtn = (currentSession && currentSession.role === "keeper" && r.status.indexOf("வழங்கப்பட்டது") === -1)
-          ? '<button class="success" onclick="issueRequest(\'' + r.id + '\')">வழங்கு</button>'
+          ? `<button class="success" onclick="issueRequest(\`` + r.id + `\`)">வழங்கு</button>`
           : "";
 
         const delBtn = (currentSession && currentSession.role === "keeper")
-          ? '<button type="button" onclick="deleteRequest(\'' + r.id + '\')" style="background:#b91c1c;color:#fff;">நீக்கு</button>'
+          ? `<button type="button" onclick="deleteRequest(\`` + r.id + `\`)" style="background:#b91c1c;color:#fff;">நீக்கு</button>`
           : "";
 
         return (
@@ -7894,7 +7894,7 @@ if (reqOrderEl) reqOrderEl.value = "";
             "<td>" + itemsText + "</td>" +
             "<td>" + r.status + "</td>" +
             "<td style=\"display:flex;gap:6px;flex-wrap:wrap;\">" +
-              "<button class=\"secondary\" onclick=\"loadRequestIntoPrintForm('" + r.id + "')\">Print</button>" +
+              "<button class=\"secondary\" onclick=\"loadRequestIntoPrintForm(`" + r.id + "`)\">Print</button>" +
               issueBtn +
               delBtn +
             "</td>" +
@@ -7910,7 +7910,7 @@ if (reqOrderEl) reqOrderEl.value = "";
 
       const body = document.getElementById("issueLogTableBody");
       if (!visibleLog.length) {
-        body.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--muted);">Issue Log பதிவேடுகள் எதுவும் இல்லை.</td></tr>';
+        body.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--muted);">Issue Log பதிவேடுகள் எதுவும் இல்லை.</td></tr>`;
         return;
       }
       body.innerHTML = visibleLog.map(function(l) {
@@ -7937,7 +7937,7 @@ if (reqOrderEl) reqOrderEl.value = "";
       const csvContent = "\uFEFF" + [headers].concat(rows)
         .map(function(r) {
           return r.map(function(cell) {
-            return '"' + String(cell == null ? "" : cell).replace(/"/g, '""') + '"';
+            return `"` + String(cell == null ? "" : cell).replace(/"/g, `""`) + `"`;
           }).join(",");
         })
         .join("\n");
@@ -7961,9 +7961,9 @@ if (reqOrderEl) reqOrderEl.value = "";
   const checked = state.visibleSheets.includes(sheet) ? "checked" : "";
   const count = (INITIAL_INVENTORY_DATA[sheet] || []).length;
   return (
-    '<label class="sheet-check-item">' +
-      '<input type="checkbox" class="sheet-vis-cb" value="' + sheet + '" ' + checked + " />" +
-      "<span>" + sheet + ' <span style="color:var(--muted);font-weight:400;">(' + count + ")</span></span>" +
+    `<label class="sheet-check-item">` +
+      `<input type="checkbox" class="sheet-vis-cb" value="` + sheet + `" ` + checked + " />" +
+      "<span>" + sheet + ` <span style="color:var(--muted);font-weight:400;">(` + count + ")</span></span>" +
     "</label>"
   );
 }).join("");
@@ -7981,14 +7981,14 @@ if (reqOrderEl) reqOrderEl.value = "";
     "<tr>" +
       "<td>" + acc.type + "</td>" +
       "<td><strong>" + name + "</strong></td>" +
-      '<td><input type="text" id="upass_' + idx + '" value="' + acc.password + '" style="width:130px;padding:6px 8px;border:1px solid var(--border);border-radius:6px;"></td>' +
+      `<td><input type="text" id="upass_` + idx + `" value="` + acc.password + `" style="width:130px;padding:6px 8px;border:1px solid var(--border);border-radius:6px;"></td>` +
       "<td>" +
-        '<select id="uen_' + idx + '" style="padding:5px 8px;border:1px solid var(--border);border-radius:6px;">' +
-          '<option value="true"' + enabledTrueSelected + ">Active</option>" +
-          '<option value="false"' + enabledFalseSelected + ">Disabled</option>" +
+        `<select id="uen_` + idx + `" style="padding:5px 8px;border:1px solid var(--border);border-radius:6px;">` +
+          `<option value="true"` + enabledTrueSelected + ">Active</option>" +
+          `<option value="false"` + enabledFalseSelected + ">Disabled</option>" +
         "</select>" +
       "</td>" +
-      '<td><button class="success" onclick="saveSingleUnitAccount(' + idx + ", '" + name.replace(/'/g, "\\'") + '\')">சேமி</button></td>' +
+      `<td><button class="success" onclick="saveSingleUnitAccount(` + idx + ", `" + name.replace(/`/g, "\\`") + `\`)">சேமி</button></td>` +
     "</tr>"
   );
 }).join("");
