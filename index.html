@@ -7380,51 +7380,139 @@
         sheets.map(s => `<option value="${s}">${s}</option>`).join("");
       renderInventoryTable();
     }
+      function isKeeperLoggedIn() {
+  return Boolean(currentSession && currentSession.role === "keeper");
+}
 
-    function renderInventoryTable() {
-      const allRows = getFlatInventoryRows(true);
-      const sheetVal = document.getElementById("invSheetFilter").value;
-      const q = (document.getElementById("invSearchInput").value || "").trim().toLowerCase();
-      const stockVal = document.getElementById("invStockFilter").value;
+function openItemModal(mode, sheet = "", idx = -1) {
+  if (!isKeeperLoggedIn()) return;
+  const modal = document.getElementById("itemModal");
+  const sheetSel = document.getElementById("modalItemSheet");
+  sheetSel.innerHTML = ALL_SHEETS.map(s => `<option value="${s}">${s}</option>`).join("");
 
-      const filtered = allRows.filter(r => {
-        if (sheetVal !== "ALL" && r.sheet !== sheetVal) return false;
-        const n = parseNumericBalance(r.balance);
-        if (stockVal === "low" && n > 2) return false;
-        if (stockVal === "ok" && n <= 2) return false;
-        if (q) {
-          const hay = `${r.name} ${r.code} ${r.sheet}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
+  document.getElementById("editItemOrigSheet").value = sheet;
+  document.getElementById("editItemOrigIndex").value = String(idx);
 
-      document.getElementById("invTotalCount").textContent = allRows.length;
-      document.getElementById("invShownCount").textContent = filtered.length;
+  if (mode === "edit" && INITIAL_INVENTORY_DATA[sheet] && INITIAL_INVENTORY_DATA[sheet][idx]) {
+    const item = INITIAL_INVENTORY_DATA[sheet][idx];
+    document.getElementById("itemModalTitle").textContent = "பொருளைத் திருத்து (Edit)";
+    sheetSel.value = sheet;
+    document.getElementById("modalItemName").value = item.name || "";
+    document.getElementById("modalItemCode").value = item.code || "";
+    document.getElementById("modalItemBalance").value = item.balance ?? "";
+  } else {
+    document.getElementById("itemModalTitle").textContent = "புதிய பொருள் சேர்";
+    sheetSel.value = getAllowedSheetsForCurrentUser()[0] || ALL_SHEETS[0] || "";
+    document.getElementById("modalItemName").value = "";
+    document.getElementById("modalItemCode").value = "";
+    document.getElementById("modalItemBalance").value = "0";
+  }
+  modal.style.display = "flex";
+}
 
-      const tbody = document.getElementById("inventoryTableBody");
-      if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--muted);">பொருத்தமான இருப்புப் பொருட்கள் எதுவும் கிடைக்கவில்லை.</td></tr>`;
-        return;
-      }
+function closeItemModal() {
+  document.getElementById("itemModal").style.display = "none";
+}
 
-      const displayList = filtered.slice(0, 300);
-      tbody.innerHTML = displayList.map((r, i) => {
-        const cls = getBalanceClass(r.balance);
-        return `
-          <tr>
-            <td>${i + 1}</td>
-            <td>${r.sheet}</td>
-            <td>${r.name}</td>
-            <td>${r.code}</td>
-            <td><span class="pill ${cls}">${r.balance}</span></td>
-          </tr>
-        `;
-      }).join("") + (filtered.length > 300
-        ? `<tr><td colspan="5" style="text-align:center;color:var(--muted);">முதல் 300 உருப்படிகள் காட்டப்படுகின்றன. மேலும் பார்க்க தேடல் அல்லது Sheet-ஐத் தேர்ந்தெடுக்கவும்.</td></tr>`
-        : "");
+function saveInventoryItem() {
+  if (!isKeeperLoggedIn()) return;
+  const origSheet = document.getElementById("editItemOrigSheet").value;
+  const origIdx = parseInt(document.getElementById("editItemOrigIndex").value, 10);
+  const newSheet = document.getElementById("modalItemSheet").value;
+  const name = document.getElementById("modalItemName").value.trim();
+  const code = document.getElementById("modalItemCode").value.trim();
+  const rawBal = document.getElementById("modalItemBalance").value.trim();
+
+  if (!name) {
+    alert("பொருளின் பெயரை உள்ளிடவும்.");
+    return;
+  }
+  const balance = (rawBal !== "" && !Number.isNaN(Number(rawBal)) && /^[0-9]+(\.[0-9]+)?$/.test(rawBal))
+    ? Number(rawBal)
+    : (rawBal || 0);
+
+  if (!INITIAL_INVENTORY_DATA[newSheet]) INITIAL_INVENTORY_DATA[newSheet] = [];
+
+  if (origSheet && origIdx >= 0 && INITIAL_INVENTORY_DATA[origSheet] && INITIAL_INVENTORY_DATA[origSheet][origIdx]) {
+    const existing = INITIAL_INVENTORY_DATA[origSheet][origIdx];
+    const updated = { ...existing, name, code, balance };
+    if (origSheet === newSheet) {
+      INITIAL_INVENTORY_DATA[origSheet][origIdx] = updated;
+    } else {
+      INITIAL_INVENTORY_DATA[origSheet].splice(origIdx, 1);
+      updated.sno = String(INITIAL_INVENTORY_DATA[newSheet].length + 1);
+      INITIAL_INVENTORY_DATA[newSheet].push(updated);
     }
+  } else {
+    INITIAL_INVENTORY_DATA[newSheet].push({
+      sno: String(INITIAL_INVENTORY_DATA[newSheet].length + 1),
+      name,
+      code,
+      balance
+    });
+  }
 
+  saveState();
+  closeItemModal();
+  renderInventoryTable();
+  populateRequestItemsBySheet();
+}
+
+function renderInventoryTable() {
+  const keeper = isKeeperLoggedIn();
+  const addBtn = document.getElementById("btnAddNewItem");
+  const actHdr = document.getElementById("invActionHeader");
+  if (addBtn) addBtn.style.display = keeper ? "inline-block" : "none";
+  if (actHdr) actHdr.style.display = keeper ? "table-cell" : "none";
+
+  const colSpan = keeper ? 6 : 5;
+  const allRows = getFlatInventoryRows(true);
+  const sheetVal = document.getElementById("invSheetFilter").value;
+  const q = (document.getElementById("invSearchInput").value || "").trim().toLowerCase();
+  const stockVal = document.getElementById("invStockFilter").value;
+
+  const filtered = allRows.filter(r => {
+    if (sheetVal !== "ALL" && r.sheet !== sheetVal) return false;
+    const n = parseNumericBalance(r.balance);
+    if (stockVal === "low" && n > 2) return false;
+    if (stockVal === "ok" && n <= 2) return false;
+    if (q) {
+      const hay = `${r.name} ${r.code} ${r.sheet}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  document.getElementById("invTotalCount").textContent = allRows.length;
+  document.getElementById("invShownCount").textContent = filtered.length;
+
+  const tbody = document.getElementById("inventoryTableBody");
+  if (!filtered.length) {
+    tbody.innerHTML = `<tr><td colspan="${colSpan}" style="text-align:center;color:var(--muted);">பொருத்தமான இருப்புப் பொருட்கள் எதுவும் கிடைக்கவில்லை.</td></tr>`;
+    return;
+  }
+
+  const displayList = filtered.slice(0, 300);
+  tbody.innerHTML = displayList.map((r, i) => {
+    const cls = getBalanceClass(r.balance);
+    const editCell = keeper
+      ? `<td><button type="button" class="secondary" style="padding:4px 8px;font-size:12px;" onclick="openItemModal('edit', '${r.sheet.replace(/'/g, "\\'")}', ${r.index - 1})">Edit</button></td>`
+      : "";
+    return `
+      <tr>
+        <td>${i + 1}</td>
+        <td>${r.sheet}</td>
+        <td>${r.name}</td>
+        <td>${r.code}</td>
+        <td><span class="pill ${cls}">${r.balance}</span></td>
+        ${editCell}
+      </tr>
+    `;
+  }).join("") + (filtered.length > 300
+    ? `<tr><td colspan="${colSpan}" style="text-align:center;color:var(--muted);">முதல் 300 உருப்படிகள் காட்டப்படுகின்றன. மேலும் பார்க்க தேடல் அல்லது Sheet-ஐத் தேர்ந்தெடுக்கவும்.</td></tr>`
+    : "");
+}
+    
     function exportInventoryCSV() {
       const headers = ["இல", "வகை / Sheet", "பொருளின் விபரம்", "குறியீடு", "கை இருப்பு"];
       const rows = getFlatInventoryRows(true).map((r, i) => [i + 1, r.sheet, r.name, r.code, r.balance]);
