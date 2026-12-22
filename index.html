@@ -8053,36 +8053,64 @@ if (reqOrderEl) reqOrderEl.value = "";
     }).join("");
 }
   function deleteUnitAccount(unitName) {
+  if (!unitName) return;
   const ok = confirm('"' + unitName + '" என்ற கிளை / நூலகக் கணக்கை நீக்க வேண்டுமா?');
   if (!ok) return;
 
-  if (state && state.unitAccounts && Object.prototype.hasOwnProperty.call(state.unitAccounts, unitName)) {
-    delete state.unitAccounts[unitName];
+  try {
+    if (typeof state === "object" && state && state.unitAccounts) {
+      delete state.unitAccounts[unitName];
+      state.deletedUnits = Array.isArray(state.deletedUnits) ? state.deletedUnits : [];
+      if (state.deletedUnits.indexOf(unitName) === -1) {
+        state.deletedUnits.push(unitName);
+      }
+    }
+  } catch (e) {
+    console.error("state delete error:", e);
   }
 
-  if (!Array.isArray(state.deletedUnits)) {
-    state.deletedUnits = [];
+  try {
+    if (typeof ORG_UNITS === "object" && ORG_UNITS) {
+      Object.keys(ORG_UNITS).forEach(function (type) {
+        if (Array.isArray(ORG_UNITS[type])) {
+          ORG_UNITS[type] = ORG_UNITS[type].filter(function (u) {
+            return u !== unitName;
+          });
+        }
+      });
+    }
+  } catch (e) {
+    console.error("ORG_UNITS error:", e);
   }
-  if (state.deletedUnits.indexOf(unitName) === -1) {
-    state.deletedUnits.push(unitName);
+  try {
+    if (typeof saveState === "function") saveState();
+  } catch (e) {
+    console.error("saveState error:", e);
   }
-
-  if (typeof ORG_UNITS === "object" && ORG_UNITS) {
-    Object.keys(ORG_UNITS).forEach((type) => {
-      if (Array.isArray(ORG_UNITS[type])) {
-        ORG_UNITS[type] = ORG_UNITS[type].filter((u) => u !== unitName);
+  try {
+    if (typeof populateUnitDropdown === "function") populateUnitDropdown();
+    if (typeof renderSettings === "function") {
+      renderSettings();
+    } else if (typeof renderUnitPasswordsTable === "function") {
+      renderUnitPasswordsTable();
+    }
+  } catch (e) {
+    console.error("render error:", e);
+    const rows = document.querySelectorAll("#unitPasswordsTableBody tr");
+    rows.forEach(function (tr) {
+      if (tr.textContent && tr.textContent.indexOf(unitName) !== -1) {
+        tr.remove();
       }
     });
-  }
-
-  if (typeof saveState === "function") {
-    saveState();
-  }
-  if (typeof populateUnitDropdown === "function") {
-    populateUnitDropdown();
-  }
-  if (typeof renderSettings === "function") {
-    renderSettings();
+       const msgEl = document.getElementById("unitPassTableMsg");
+    if (msgEl) {
+      msgEl.textContent = '"' + unitName + '" நீக்கப்பட்டது.';
+    }
+    ["pushStateToFirebase", "syncToCloud", "saveToFirebase"].forEach(function (fnName) {
+      if (typeof window[fnName] === "function") {
+        try { window[fnName](); } catch (e) {}
+      }
+    });
   }
 }
     function saveSheetVisibility() {
