@@ -8044,10 +8044,10 @@ if (reqOrderEl) reqOrderEl.value = "";
           `<option value="false"` + enabledFalseSelected + ">Disabled</option>" +
         "</select>" +
       "</td>" +
-                '<td><div style="display:flex;gap:6px;align-items:center;">' +
-          '<button class="success" onclick="saveSingleUnitAccount(' + idx + ', ' + JSON.stringify(name) + ')">சேமி</button>' +
-          '<button type="button" class="btn-delete-unit" onclick="deleteUnitAccount(' + JSON.stringify(name) + ')">நீக்கு</button>' +
-        '</div></td>' +
+    '<td><div style="display:flex;gap:6px;align-items:center;">' +
+    '<button class="success" onclick="saveSingleUnitAccount(' + idx + ', \'' + name.replace(/\\/g, "\\\\").replace(/'/g, "\\'") + '\')">சேமி</button>' +
+    '<button type="button" class="btn-delete-unit" onclick="deleteUnitAccount(\'' + name.replace(/\\/g, "\\\\").replace(/'/g, "\\'") + '\')">நீக்கு</button>' +
+  '</div></td>' +
       "</tr>"
     );  
     }).join("");
