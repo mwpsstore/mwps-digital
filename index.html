@@ -7257,11 +7257,11 @@ body.login-mode #loginView p {
       issueLog: state.issueLog,
       keeperPassword: state.keeperPassword,
       unitAccounts: safeUnitAccounts,
-      visibleSheets: state.visibleSheets,
-      inventoryBalances: state.inventoryBalances || {}
+      inventoryBalances: state.inventoryBalances || {},
+      deletedUnits: Array.isArray(state.deletedUnits) ? state.deletedUnits : []
+    }).catch(() => {});
     }).catch(() => {});
   }
-    }
 
     function initFirebaseSync() {
       const badge = document.getElementById("dbStatus");
@@ -7281,6 +7281,16 @@ body.login-mode #loginView p {
               state.inventoryBalances = val.inventoryBalances;
               applyInventoryBalances();
             }
+            const deletedFromRemote = Array.isArray(val && val.deletedUnits) ? val.deletedUnits : [];
+            const deletedFromState = Array.isArray(state && state.deletedUnits) ? state.deletedUnits : [];
+state.deletedUnits = Array.from(new Set([].concat(deletedFromState, deletedFromRemote)));
+
+if (state && state.unitAccounts) {
+  state.deletedUnits.forEach(function (u) {
+    delete state.unitAccounts[u];
+  });
+}
+
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
             if (currentSession) {
               renderInventoryTable();
