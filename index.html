@@ -7192,6 +7192,11 @@ body.login-mode #loginView p {
 
     const STORAGE_KEY = "mwps_ims_2026_state_v5";
     let state = loadState();
+    if (Array.isArray(state.deletedUnits) && state.unitAccounts) {
+  state.deletedUnits.forEach(function (u) {
+    delete state.unitAccounts[u];
+  });
+}
    let currentSession = (function () {
   try {
     const saved = sessionStorage.getItem("mwps_session");
