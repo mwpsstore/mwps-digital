@@ -7217,6 +7217,10 @@ body.login-mode #loginView p {
           const parsed = JSON.parse(raw);
           const defAcc = getDefaultUnitAccounts();
           const mergedAcc = Object.assign({}, defAcc, parsed.unitAccounts || {});
+                const deletedUnits = Array.isArray(parsed.deletedUnits) ? parsed.deletedUnits : [];
+      deletedUnits.forEach(function (u) {
+        delete mergedAcc[u];
+      });
           return {
             requests: parsed.requests || [],
             issueLog: parsed.issueLog || [],
@@ -7225,8 +7229,9 @@ body.login-mode #loginView p {
             visibleSheets: Array.isArray(parsed.visibleSheets) && parsed.visibleSheets.length
               ? parsed.visibleSheets
               : [...DEFAULT_VISIBLE_SHEETS],
-            inventoryBalances: parsed.inventoryBalances || {}
-          };
+        inventoryBalances: parsed.inventoryBalances || {},
+        deletedUnits: deletedUnits
+      };
         }
       } catch (e) {}
       return {
@@ -8051,73 +8056,69 @@ if (reqOrderEl) reqOrderEl.value = "";
       "</td>" +
     '<td><div style="display:flex;gap:6px;align-items:center;">' +
     '<button class="success" onclick="saveSingleUnitAccount(' + idx + ', \'' + name.replace(/\\/g, "\\\\").replace(/'/g, "\\'") + '\')">சேமி</button>' +
-    '<button type="button" class="btn-delete-unit" onclick="deleteUnitAccount(\'' + name.replace(/\\/g, "\\\\").replace(/'/g, "\\'") + '\')">நீக்கு</button>' +
+    '<button type="button" class="btn-delete-unit" onclick="deleteUnitAccount(\'' + name.replace(/\\/g, "\\\\").replace(/'/g, "\\'") + '\', event)">நீக்கு</button>' +
   '</div></td>' +
       "</tr>"
     );  
     }).join("");
 }
-  function deleteUnitAccount(unitName) {
+  function deleteUnitAccount(unitName, ev) {
   if (!unitName) return;
   const ok = confirm('"' + unitName + '" என்ற கிளை / நூலகக் கணக்கை நீக்க வேண்டுமா?');
   if (!ok) return;
 
-  try {
-    if (typeof state === "object" && state && state.unitAccounts) {
-      delete state.unitAccounts[unitName];
-      state.deletedUnits = Array.isArray(state.deletedUnits) ? state.deletedUnits : [];
-      if (state.deletedUnits.indexOf(unitName) === -1) {
-        state.deletedUnits.push(unitName);
-      }
+  // 1. கிளிக் செய்த வரியை (அல்லது பெயர் பொருந்தும் வரியை) உடனே UI-லிருந்து நீக்கு
+  const activeEvent = ev || window.event;
+  let removed = false;
+  if (activeEvent && activeEvent.target && typeof activeEvent.target.closest === "function") {
+    const tr = activeEvent.target.closest("tr");
+    if (tr) {
+      tr.remove();
+      removed = true;
     }
-  } catch (e) {
-    console.error("state delete error:", e);
   }
-
-  try {
-    if (typeof ORG_UNITS === "object" && ORG_UNITS) {
-      Object.keys(ORG_UNITS).forEach(function (type) {
-        if (Array.isArray(ORG_UNITS[type])) {
-          ORG_UNITS[type] = ORG_UNITS[type].filter(function (u) {
-            return u !== unitName;
-          });
-        }
-      });
-    }
-  } catch (e) {
-    console.error("ORG_UNITS error:", e);
-  }
-  try {
-    if (typeof saveState === "function") saveState();
-  } catch (e) {
-    console.error("saveState error:", e);
-  }
-  try {
-    if (typeof populateUnitDropdown === "function") populateUnitDropdown();
-    if (typeof renderSettings === "function") {
-      renderSettings();
-    } else if (typeof renderUnitPasswordsTable === "function") {
-      renderUnitPasswordsTable();
-    }
-  } catch (e) {
-    console.error("render error:", e);
-    const rows = document.querySelectorAll("#unitPasswordsTableBody tr");
-    rows.forEach(function (tr) {
-      if (tr.textContent && tr.textContent.indexOf(unitName) !== -1) {
+  if (!removed) {
+    document.querySelectorAll("table tr").forEach(function (tr) {
+      if (tr.querySelector(".btn-delete-unit") && tr.textContent.indexOf(unitName) !== -1) {
         tr.remove();
       }
     });
-       const msgEl = document.getElementById("unitPassTableMsg");
-    if (msgEl) {
-      msgEl.textContent = '"' + unitName + '" நீக்கப்பட்டது.';
+  }
+
+  // 2. state-இல் இருந்து நீக்கி deletedUnits-இல் சேர்
+  if (typeof state === "object" && state) {
+    if (state.unitAccounts && Object.prototype.hasOwnProperty.call(state.unitAccounts, unitName)) {
+      delete state.unitAccounts[unitName];
     }
-    ["pushStateToFirebase", "syncToCloud", "saveToFirebase"].forEach(function (fnName) {
-      if (typeof window[fnName] === "function") {
-        try { window[fnName](); } catch (e) {}
-      }
-    });
+    state.deletedUnits = Array.isArray(state.deletedUnits) ? state.deletedUnits : [];
+    if (state.deletedUnits.indexOf(unitName) === -1) {
+      state.deletedUnits.push(unitName);
+    }
+
+    // 3. localStorage (mwps_ims_2026_state_v5)-இல் உடனே சேமி
+    try {
+      localStorage.setItem("mwps_ims_2026_state_v5", JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  // 4. ஆப்-இன் save / Firebase sync சார்புகள் இருந்தால் அழை
+  ["saveState", "pushStateToFirebase", "syncToCloud", "saveToFirebase"].forEach(function (fnName) {
+    if (typeof window[fnName] === "function") {
+      try { window[fnName](); } catch (e) {}
+    }
+  });
+
+  // 5. Dropdown மட்டும் இருந்தால் புதுப்பி
+  if (typeof populateUnitDropdown === "function") {
+    try { populateUnitDropdown(); } catch (e) {}
+  }
+
+  const msgEl = document.getElementById("unitPassTableMsg");
+  if (msgEl) {
+    msgEl.textContent = '"' + unitName + '" நீக்கப்பட்டது.';
   }
 }
+
     function saveSheetVisibility() {
       const cbs = Array.from(document.querySelectorAll(".sheet-vis-cb"));
       const selected = cbs.filter(cb => cb.checked).map(cb => cb.value);
