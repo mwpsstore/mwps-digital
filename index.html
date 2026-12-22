@@ -7333,6 +7333,7 @@ body.login-mode #loginView {
       document.getElementById("loginPasscode").value = "";
       document.getElementById("loginView").style.display = "none";
       document.getElementById("portalView").style.display = "block";
+      syncLoginTheme(false);
       document.getElementById("logoutBtn").style.display = "inline-block";
       document.getElementById("tabSettings").style.display = currentSession.role === "keeper" ? "inline-block" : "none";
 
