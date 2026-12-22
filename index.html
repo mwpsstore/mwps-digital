@@ -238,6 +238,28 @@ body.login-mode #loginView p {
   object-fit: contain;
   flex-shrink: 0;
 }
+
+    .unit-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.btn-delete-unit {
+  background: #dc2626;
+  color: #ffffff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.btn-delete-unit:hover {
+  background: #b91c1c;
+}
 </style>
 </head>
 <body class="login-mode">
@@ -8022,8 +8044,44 @@ if (reqOrderEl) reqOrderEl.value = "";
           `<option value="false"` + enabledFalseSelected + ">Disabled</option>" +
         "</select>" +
       "</td>" +
-      `<td><button class="success" onclick="saveSingleUnitAccount(` + idx + ", `" + name.replace(/`/g, "\\`") + `\`)">சேமி</button></td>` +
+        '<td><div style="display:flex;gap:6px;align-items:center;">' +
+    '<button class="success" onclick="saveSingleUnitAccount(' + idx + ', ' + JSON.stringify(name) + ')">சேமி</button>' +
+    '<button type="button" class="btn-delete-unit" onclick="deleteUnitAccount(' + JSON.stringify(name) + ')">நீக்கு</button>' +
+  '</div></td>' +
     "</tr>"
+    function deleteUnitAccount(unitName) {
+  const ok = confirm('"' + unitName + '" என்ற கிளை / நூலகக் கணக்கை நீக்க வேண்டுமா?');
+  if (!ok) return;
+
+  if (state && state.unitAccounts && Object.prototype.hasOwnProperty.call(state.unitAccounts, unitName)) {
+    delete state.unitAccounts[unitName];
+  }
+
+  if (!Array.isArray(state.deletedUnits)) {
+    state.deletedUnits = [];
+  }
+  if (state.deletedUnits.indexOf(unitName) === -1) {
+    state.deletedUnits.push(unitName);
+  }
+
+  if (typeof ORG_UNITS === "object" && ORG_UNITS) {
+    Object.keys(ORG_UNITS).forEach((type) => {
+      if (Array.isArray(ORG_UNITS[type])) {
+        ORG_UNITS[type] = ORG_UNITS[type].filter((u) => u !== unitName);
+      }
+    });
+  }
+
+  if (typeof saveState === "function") {
+    saveState();
+  }
+  if (typeof populateUnitDropdown === "function") {
+    populateUnitDropdown();
+  }
+  if (typeof renderSettings === "function") {
+    renderSettings();
+  }
+}
   );
 }).join("");
 }
