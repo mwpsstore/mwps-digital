@@ -7260,7 +7260,7 @@ body.login-mode #loginView p {
       inventoryBalances: state.inventoryBalances || {},
       deletedUnits: Array.isArray(state.deletedUnits) ? state.deletedUnits : []
     }).catch(() => {});
-    }).catch(() => {});
+    }).catch( => {});
   }
 
     function initFirebaseSync() {
