@@ -7938,9 +7938,17 @@ if (reqOrderEl) reqOrderEl.value = "";
     }
 
     function renderRequests() {
-      const visibleReqs = currentSession && currentSession.role === "unit"
-        ? state.requests.filter(r => r.unitName === currentSession.name)
-        : state.requests;
+  const issuedIds = new Set(
+    (state.issueLog || []).map(row => row.orderId || row.id || row.refNo).filter(Boolean)
+  );
+  const baseReqs = (state.requests || []).filter(r => {
+    const id = r.orderId || r.id || r.refNo;
+    const status = String(r.status || "");
+    return !issuedIds.has(id) && status.indexOf("வழங்கப்பட்டது") === -1 && status.toLowerCase() !== "issued";
+  });
+  const visibleReqs = currentSession && currentSession.role === "unit"
+    ? baseReqs.filter(r => r.unitName === currentSession.name)
+    : baseReqs;
 
       document.getElementById("reqCount").textContent = visibleReqs.length;
       const body = document.getElementById("requestsTableBody");
