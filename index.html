@@ -7243,16 +7243,68 @@ body.login-mode #loginView p {
         inventoryBalances: {}
       };
     }
+async function hashPasscode(text) {
+  const clean = String(text || "").trim();
+  if (window.crypto && window.crypto.subtle) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(clean));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+  return "plain:" + clean;
+}
+
+async function isValidUnitPasscode(acc, enteredCode) {
+  const clean = String(enteredCode || "").trim();
+  if (!acc || !clean) return false;
+  if (acc.passwordHash) {
+    const enteredHash = await hashPasscode(clean);
+    return enteredHash === acc.passwordHash;
+  }
+  return clean === String(acc.passcode || acc.password || "").trim();
+}
+
+async function changeOwnUnitPassword(unitName, currentPass, newPass, confirmPass) {
+  const acc = state.unitAccounts && state.unitAccounts[unitName];
+  if (!acc) return alert("கணக்கு கிடைக்கவில்லை.");
+  const ok = await isValidUnitPasscode(acc, currentPass);
+  if (!ok) return alert("தற்போதைய கடவுச்சொல் தவறானது.");
+  if (String(newPass || "").length < 4) return alert("புதிய கடவுச்சொல் குறைந்தது 4 எழுத்துகள் இருக்க வேண்டும்.");
+  if (newPass !== confirmPass) return alert("புதிய கடவுச்சொல்லும் உறுதியிடலும் பொருந்தவில்லை.");
+
+  acc.passwordHash = await hashPasscode(newPass);
+  acc.forcePasswordChange = false;
+  delete acc.passcode;
+  delete acc.password;
+
+  saveState();
+  alert("கடவுச்சொல் வெற்றிகரமாக மாற்றப்பட்டது.");
+}
+
+async function keeperResetUnitPassword(unitName, tempPass) {
+  const acc = state.unitAccounts && state.unitAccounts[unitName];
+  if (!acc) return alert("கணக்கு கிடைக்கவில்லை.");
+  if (String(tempPass || "").length < 4) return alert("தற்காலிக கடவுச்சொல் குறைந்தது 4 எழுத்துகள் இருக்க வேண்டும்.");
+
+  acc.passwordHash = await hashPasscode(tempPass);
+  acc.forcePasswordChange = true;
+  delete acc.passcode;
+  delete acc.password;
+
+  saveState();
+  alert(unitName + " கணக்கிற்கு புதிய கடவுச்சொல் அமைக்கப்பட்டது. அடுத்த Login-இல் மாற்றச் சொல்லப்படும்.");
+}
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   if (dbRef) {
     const safeUnitAccounts = {};
     Object.entries(state.unitAccounts || {}).forEach(([k, v]) => {
-      const safeKey = String(k).replace(/[.#$/\[\]]/g, "_");
-      safeUnitAccounts[safeKey] = v;
+      const safeKey = String(k).replace(/[.#$\[\]]/g, "_");
+      const cleanAcc = Object.assign({}, v || {});
+      delete cleanAcc.passcode;
+      delete cleanAcc.password;
+      safeUnitAccounts[safeKey] = cleanAcc;
     });
-    dbRef.set({
+      dbRef.set({
       requests: state.requests,
       issueLog: state.issueLog,
       keeperPassword: state.keeperPassword,
@@ -7360,7 +7412,7 @@ if (state && state.unitAccounts) {
       document.getElementById("loginUnitField").style.display = role === "unit" ? "block" : "none";
     }
 
-    function handleLogin() {
+    async function handleLogin() {
       const role = document.getElementById("loginRole").value;
       const pass = document.getElementById("loginPasscode").value.trim();
       const unit = document.getElementById("loginUnitSelect").value;
@@ -7385,12 +7437,18 @@ if (state && state.unitAccounts) {
           errEl.textContent = "இந்தக் கிளை / நூலகத்தின் உள்நுழையும் உரிமை Store Keeper-ஆல் முடக்கப்பட்டுள்ளது.";
           return;
         }
-        if (pass !== acc.password) {
-          errEl.textContent = "தவறான கடவுச்சொல். உங்கள் கிளைக்கு வழங்கப்பட்ட கடவுச்சொல்லை உள்ளிடவும்.";
-          return;
-        }
-        currentSession = { role: "unit", name: unit, type: acc.type };
-        sessionStorage.setItem("mwps_session", JSON.stringify(currentSession));
+            const ok = await isValidUnitPasscode(acc, pass);
+    if (!ok) {
+      errEl.textContent = "தவறான கடவுச்சொல். உங்கள் கிளைக்கு வழங்கப்பட்ட கடவுச்சொல்லை உள்ளிடவும்.";
+      return;
+    }
+    currentSession = {
+      role: "unit",
+      name: unit,
+      type: acc.type,
+      forcePasswordChange: Boolean(acc.forcePasswordChange)
+    };
+    sessionStorage.setItem("mwps_session", JSON.stringify(currentSession));
       }
 
       errEl.textContent = "";
