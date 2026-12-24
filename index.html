@@ -8122,20 +8122,27 @@ if (reqOrderEl) reqOrderEl.value = "";
     "<tr>" +
       "<td>" + acc.type + "</td>" +
       "<td><strong>" + name + "</strong></td>" +
-      `<td><input type="text" id="upass_` + idx + `" value="` + acc.password + `" style="width:130px;padding:6px 8px;border:1px solid var(--border);border-radius:6px;"></td>` +
+      "<td><input type=\"password\" id=\"upass_" + idx + "\" value=\"\" placeholder=\"•••• (மறைக்கப்பட்டது)\" style=\"width:130px;padding:6px 8px;border:1px solid var(--border);border-radius:6px;\"></td>" +
       "<td>" +
         `<select id="uen_` + idx + `" style="padding:5px 8px;border:1px solid var(--border);border-radius:6px;">` +
           `<option value="true"` + enabledTrueSelected + ">Active</option>" +
           `<option value="false"` + enabledFalseSelected + ">Disabled</option>" +
         "</select>" +
       "</td>" +
-    '<td><div style="display:flex;gap:6px;align-items:center;">' +
-    '<button class="success" onclick="saveSingleUnitAccount(' + idx + ', \'' + name.replace(/\\/g, "\\\\").replace(/'/g, "\\'") + '\')">சேமி</button>' +
-    '<button type="button" class="btn-delete-unit" onclick="deleteUnitAccount(\'' + name.replace(/\\/g, "\\\\").replace(/'/g, "\\'") + '\', event)">நீக்கு</button>' +
-  '</div></td>' +
+            '<td><div style="display:flex;gap:6px;align-items:center;">' +
+        '<button class="success" onclick="saveSingleUnitAccount(' + idx + ', \'' + name.replace(/\\/g, "\\\\").replace(/'/g, "\\'") + '\')">சேமி</button>' +
+        '<button type="button" onclick="resetUnitPasswordPrompt(\'' + name.replace(/\\/g, "\\\\").replace(/'/g, "\\'") + '\')">Reset</button>' +
+        '<button type="button" class="btn-delete-unit" onclick="deleteUnitAccount(\'' + name.replace(/\\/g, "\\\\").replace(/'/g, "\\'") + '\', event)">நீக்கு</button>' +
+        '</div></td>' +
       "</tr>"
     );  
     }).join("");
+}
+    async function resetUnitPasswordPrompt(unitName) {
+  const tempPass = prompt(unitName + " கணக்கிற்கு புதிய தற்காலிக கடவுச்சொல்லை உள்ளிடவும் (குறைந்தது 4 எழுத்துகள்):");
+  if (tempPass === null) return;
+  await keeperResetUnitPassword(unitName, tempPass);
+  if (typeof renderUnitAccountsTable === "function") renderUnitAccountsTable();
 }
   function deleteUnitAccount(unitName, ev) {
   if (!unitName) return;
