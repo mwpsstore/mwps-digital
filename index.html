@@ -430,6 +430,43 @@ section.card {
     grid-template-columns: 1fr !important;
   }
 }
+    /* Login / Portal தனித்தனியாகத் தெரிய */
+#loginView[style*="display: none"] {
+  display: none !important;
+}
+
+#portalView[style*="display: none"] {
+  display: none !important;
+}
+
+/* Portal திறந்திருக்கும்போது மட்டும் flex */
+#portalView.mwps-shell:not([style*="display: none"]) {
+  display: flex !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  overflow-x: hidden !important;
+}
+
+/* நடுப் பட்டை நீக்கம் */
+.mwps-main-topbar,
+.mwps-main > div:first-child:not(.card):not(section) {
+  display: none !important;
+}
+
+.mwps-main {
+  display: block !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  width: auto !important;
+  padding: 18px 22px 32px !important;
+}
+
+.mwps-main > section.card,
+.mwps-main > .card {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+}
 </style>
 </head>
 <body class="login-mode">
