@@ -443,6 +443,24 @@ section.card {
     grid-template-columns: 1fr !important;
   }
 }
+    .mwps-kpi-grid,
+.mwps-kpi-card {
+  display: none !important;
+}
+
+.mwps-main {
+  display: block !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  padding: 22px 24px 36px !important;
+  background: #eef2f7;
+}
+
+.mwps-main > section,
+.mwps-main > .card {
+  width: 100% !important;
+  max-width: 100% !important;
+}
 </style>
 </head>
 <body class="login-mode">
@@ -507,12 +525,6 @@ section.card {
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
       <button type="button" class="mwps-mobile-toggle" onclick="document.getElementById('mwpsSidebar').classList.toggle('open')">☰ Menu</button>
       <strong style="font-size:16px;">களஞ்சியப் பொருட்கள் விநியோகம்</strong>
-    </div>
-
-    <div class="mwps-kpi-grid no-print">
-      <div class="mwps-kpi-card"><div>கோரிக்கைகள்</div><div id="kpiReqCount" style="font-size:22px;font-weight:700;">—</div></div>
-      <div class="mwps-kpi-card amber"><div>Draft உருப்படிகள்</div><div id="kpiDraftCount" style="font-size:22px;font-weight:700;">—</div></div>
-      <div class="mwps-kpi-card"><div>நிலை</div><div style="font-size:15px;font-weight:600;">Firebase Live</div></div>
     </div>
 
     <!-- Tab 0: Inventory Stock View -->
