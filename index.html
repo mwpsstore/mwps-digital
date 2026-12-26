@@ -7419,11 +7419,6 @@ if (state && state.unitAccounts) {
       const pass = document.getElementById("loginPasscode").value.trim();
       const unit = document.getElementById("loginUnitSelect").value;
       const errEl = document.getElementById("loginError");
-      const changePassBtn = document.getElementById("changeUnitPassBtn");
-if (changePassBtn) {
-  changePassBtn.style.display = (currentSession && currentSession.role === "unit") ? "inline-block" : "none";
-}
-
       if (role === "keeper") {
         if (pass === state.keeperPassword) {
           currentSession = { role: "keeper", name: "Store Keeper", type: "Keeper" };
@@ -7456,7 +7451,10 @@ if (changePassBtn) {
     };
     sessionStorage.setItem("mwps_session", JSON.stringify(currentSession));
       }
-
+      const changePassBtn = document.getElementById("changeUnitPassBtn");
+if (changePassBtn) {
+  changePassBtn.style.display = (currentSession && currentSession.role === "unit") ? "inline-block" : "none";
+}
       errEl.textContent = "";
       document.getElementById("loginPasscode").value = "";
       document.getElementById("loginView").style.display = "none";
