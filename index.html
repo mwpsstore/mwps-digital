@@ -554,13 +554,40 @@ body:not(.login-mode) #loginView,
       <button id="tabDashboard" onclick="switchTab('dashboard')">Dashboard </button>
       <button id="tabInventory" onclick="switchTab('inventory')">Inventory</button>
       <button id="tabReqForm" class="active" onclick="switchTab('reqForm')">Request Form</button>
-      <button id="tabRequests" onclick="switchTab('requests')">கRequest List (<span id="reqCount">0</span>)</button>
-      <button id="tabIssueLog" onclick="switchTab('issueLog')">Issue Log &amp; பதிவிறக்கம்</button>
+      <button id="tabRequests" onclick="switchTab('requests')">Request List (<span id="reqCount">0</span>)</button>
+      <button id="tabIssueLog" onclick="switchTab('issueLog')">Issue Log </button>
       <button id="tabPrintForm" onclick="switchTab('printForm')">Print Form</button>
       <button id="tabSettings" style="display:none;" onclick="switchTab('settings')">அமைப்புகள் &amp; கடவுச்சொல் (Admin)</button>
     </div>
   </aside>
 <div class="mwps-main">
+  <section id="viewDashboard" class="card no-print" style="display:none;">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+    <div>
+      <h2 style="margin:0;">கிளை வாரியான இருப்புப் பொருட்கள் சுருக்கம் (Branch Summary)</h2>
+      <p style="margin:4px 0 0;color:var(--muted);font-size:13px;">இதுவரை வழங்கப்பட்ட / பெறப்பட்ட பொருட்களின் மொத்த எண்ணிக்கை (அதிகம் → குறைவு)</p>
+    </div>
+    <select id="dashBranchFilter" onchange="renderBranchSummary()" style="padding:8px 12px;border-radius:8px;border:1px solid #cbd5e1;">
+      <option value="ALL">அனைத்து கிளைகள் (All Branches)</option>
+    </select>
+  </div>
+
+  <div id="branchSummaryCards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:16px;"></div>
+
+  <div style="overflow-x:auto;">
+    <table style="width:100%;border-collapse:collapse;">
+      <thead>
+        <tr>
+          <th style="text-align:left;padding:10px;border-bottom:1px solid #e2e8f0;">இல</th>
+          <th style="text-align:left;padding:10px;border-bottom:1px solid #e2e8f0;">கிளை / நூலகம்</th>
+          <th style="text-align:left;padding:10px;border-bottom:1px solid #e2e8f0;">பொருள் / குறியீடு</th>
+          <th style="text-align:right;padding:10px;border-bottom:1px solid #e2e8f0;">மொத்த அளவு</th>
+        </tr>
+      </thead>
+      <tbody id="branchSummaryBody"></tbody>
+    </table>
+  </div>
+</section>
     <!-- Tab 0: Inventory Stock View -->
     <section id="viewInventory" class="card no-print" style="display:none;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
@@ -8525,7 +8552,10 @@ if (reqOrderEl) reqOrderEl.value = "";
 
     function switchTab(tabName) {
       if (tabName === "settings" && (!currentSession || currentSession.role !== "keeper")) return;
+      
+      
       const map = {
+        dashboard: ["viewDashboard", "tabDashboard"],
         inventory: ["viewInventory", "tabInventory"],
         reqForm: ["viewReqForm", "tabReqForm"],
         requests: ["viewRequests", "tabRequests"],
@@ -8538,6 +8568,7 @@ if (reqOrderEl) reqOrderEl.value = "";
         document.getElementById(btnId).classList.toggle("active", key === tabName);
       });
       if (tabName === "settings") renderAdminSettings();
+      if (tabName === "dashboard" && typeof renderBranchSummary === "function") renderBranchSummary();
     }
 
     function renderAll() {
@@ -8549,6 +8580,73 @@ if (reqOrderEl) reqOrderEl.value = "";
     applyInventoryBalances();
     initSelectors();
     initFirebaseSync();
+function getBranchSummaryRows() {
+  const sourceList =
+    (typeof allRequests !== 'undefined' && Array.isArray(allRequests) && allRequests) ||
+    (typeof requestsCache !== 'undefined' && Array.isArray(requestsCache) && requestsCache) ||
+    [];
+
+  const map = new Map();
+
+  sourceList.forEach(req => {
+    const status = (req.status || '').toLowerCase();
+    // நிராகரிக்கப்பட்டவை (rejected) இருந்தால் தவிர்க்க
+    if (status.includes('reject')) return;
+
+    const branch = req.branch || req.branchName || 'Unspecified Branch';
+    const items = Array.isArray(req.items) ? req.items : [];
+
+    items.forEach(item => {
+      const code = item.code || item.itemCode || '';
+      const name = item.name || item.itemName || item.material || 'Item';
+      const qty = Number(item.qty ?? item.quantity ?? item.approvedQty ?? 0) || 0;
+      const key = `${branch}|||${code}|||${name}`;
+
+      const prev = map.get(key) || { branch, code, name, totalQty: 0 };
+      prev.totalQty += qty;
+      map.set(key, prev);
+    });
+  });
+
+  return Array.from(map.values()).sort((a, b) => b.totalQty - a.totalQty);
+}
+
+function renderBranchSummary() {
+  const rows = getBranchSummaryRows();
+  const filterEl = document.getElementById('dashBranchFilter');
+  const cardsEl = document.getElementById('branchSummaryCards');
+  const bodyEl = document.getElementById('branchSummaryBody');
+  if (!filterEl || !cardsEl || !bodyEl) return;
+
+  const currentFilter = filterEl.value || 'ALL';
+  const branches = [...new Set(rows.map(r => r.branch))];
+filterEl.innerHTML =
+    `<option value="ALL">அனைத்து கிளைகள் (All Branches)</option>` +
+    branches.map(b => `<option value="${b.replace(/"/g, '&quot;')}">${b}</option>`).join('');
+  filterEl.value = branches.includes(currentFilter) ? currentFilter : 'ALL';
+
+  const filtered = currentFilter === 'ALL' ? rows : rows.filter(r => r.branch === currentFilter);
+
+  const branchTotals = new Map();
+  rows.forEach(r => branchTotals.set(r.branch, (branchTotals.get(r.branch) || 0) + r.totalQty));
+  const sortedBranches = [...branchTotals.entries()].sort((a, b) => b[1] - a[1]);
+
+  cardsEl.innerHTML = sortedBranches.map(([branch, total]) => `
+    <div style="padding:12px 14px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;">
+      <div style="font-size:13px;color:#475569;">${branch}</div>
+      <div style="font-size:20px;font-weight:700;margin-top:4px;">${total}</div>
+    </div>
+  `).join('') || `<div style="color:#64748b;">தரவுகள் எதுவும் இல்லை.</div>`;
+
+  bodyEl.innerHTML = filtered.map((r, i) => `
+    <tr>
+      <td style="padding:9px 10px;border-bottom:1px solid #f1f5f9;">${i + 1}</td>
+      <td style="padding:9px 10px;border-bottom:1px solid #f1f5f9;">${r.branch}</td>
+      <td style="padding:9px 10px;border-bottom:1px solid #f1f5f9;">${r.name}${r.code ? ` [${r.code}]` : ''}</td>
+      <td style="padding:9px 10px;border-bottom:1px solid #f1f5f9;text-align:right;font-weight:600;">${r.totalQty}</td>
+    </tr>
+  `).join('') || `<tr><td colspan="4" style="padding:14px;text-align:center;color:#64748b;">பொருட்கள் ஏதும் பதிவாகவில்லை.</td></tr>`;
+}
   </script>
   <!-- Add / Edit Inventory Item Modal -->
 <div id="itemModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:9999;align-items:center;justify-content:center;padding:16px;">
