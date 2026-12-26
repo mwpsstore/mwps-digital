@@ -486,7 +486,34 @@ section.card {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* நடுப் பட்டை (களஞ்சியப் பொருட்கள் விநியோகம்) நீக்கம் / மேலே நகர்த்தல் */
+.mwps-main {
+  display: block !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  padding: 18px 22px 32px !important;
+}
 
+.mwps-main > div:first-child {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  flex: none !important;
+  margin: 0 0 14px 0 !important;
+}
+
+.mwps-main > div:first-child strong {
+  white-space: nowrap;
+}
+
+.mwps-main > section,
+.mwps-main > .card {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+}
 </style>
 </head>
 <body class="login-mode">
