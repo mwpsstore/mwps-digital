@@ -555,6 +555,33 @@ section.card {
   max-width: 100% !important;
   margin: 0 !important;
 }
+.mwps-main-topbar {
+  display: none !important;
+}
+
+@media (max-width: 900px) {
+  .mwps-main-topbar {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+}
+
+.mwps-main {
+  display: block !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  width: 100% !important;
+}
+
+.mwps-main > section.card,
+.mwps-main > .card {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+}
 
 </style>
 </head>
