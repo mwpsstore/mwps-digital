@@ -7500,9 +7500,10 @@ if (changePassBtn) {
       document.getElementById("tabSettings").style.display = "none";
       document.getElementById("loginView").style.display = "block";
         syncLoginTheme(true);
-}
-
-    function populateUnitDropdown() {
+        const changePassBtn = document.getElementById("changeUnitPassBtn");
+        if (changePassBtn) changePassBtn.style.display = "none";
+  }
+     function populateUnitDropdown() {
       const type = document.getElementById("reqUnitType").value;
       const sel = document.getElementById("reqUnitName");
       sel.innerHTML = (ORG_UNITS[type] || []).map(u => `<option value="${u}">${u}</option>`).join("");
