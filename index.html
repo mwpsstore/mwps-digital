@@ -7503,6 +7503,17 @@ if (changePassBtn) {
         const changePassBtn = document.getElementById("changeUnitPassBtn");
         if (changePassBtn) changePassBtn.style.display = "none";
   }
+async function openChangePasswordModal() {
+  if (!currentSession || currentSession.role !== "unit") return;
+  const cur = prompt("தற்போதைய கடவுச்சொல்லை உள்ளிடவும்:");
+  if (cur === null) return;
+  const next = prompt("புதிய கடவுச்சொல்லை உள்ளிடவும் (குறைந்தது 4 எழுத்துகள்):");
+  if (next === null) return;
+  const confirmNext = prompt("புதிய கடவுச்சொல்லை மீண்டும் உறுதிப்படுத்தவும்:");
+  if (confirmNext === null) return;
+  await changeOwnUnitPassword(currentSession.name, cur, next, confirmNext);
+}
+  
      function populateUnitDropdown() {
       const type = document.getElementById("reqUnitType").value;
       const sel = document.getElementById("reqUnitName");
