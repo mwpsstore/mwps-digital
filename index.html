@@ -461,6 +461,32 @@ section.card {
   width: 100% !important;
   max-width: 100% !important;
 }
+    /* நடு வெற்று column / margin-left நீக்கம் */
+.mwps-main > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.mwps-main .card,
+.mwps-main section {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* தலைப்பு வெட்டுப்படாமல் இருக்க */
+.mwps-main strong {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 </style>
 </head>
 <body class="login-mode">
