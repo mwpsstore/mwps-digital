@@ -392,14 +392,29 @@ section.card {
     </section>
 
   <!-- Main Portal -->
-  <main id="portalView" class="container" style="display:none;">
-    <div class="tabs no-print">
-      <button id="tabInventory" onclick="switchTab(`inventory`)">இருப்புப் பொருட்கள் (Inventory)</button>
-      <button id="tabReqForm" class="active" onclick="switchTab(`reqForm`)">பொருள் கோரிக்கை (Request Form)</button>
-      <button id="tabRequests" onclick="switchTab(`requests`)">கோரிக்கைகள் (<span id="reqCount">0</span>)</button>
-      <button id="tabIssueLog" onclick="switchTab(`issueLog`)">Issue Log &amp; பதிவிறக்கம்</button>
-      <button id="tabPrintForm" onclick="switchTab(`printForm`)">படிவம் அச்சிடு (Print Form)</button>
-      <button id="tabSettings" style="display:none;" onclick="switchTab(`settings`)">அமைப்புகள் &amp; கடவுச்சொல் (Admin)</button>
+ <main id="portalView" class="mwps-shell" style="display:none;">
+  <aside class="mwps-sidebar no-print" id="mwpsSidebar">
+    <div style="font-weight:700;font-size:15px;line-height:1.35;">MWPSIMS Dashboard</div>
+    <div class="tabs" style="display:flex;flex-direction:column;gap:6px;">
+      <button id="tabInventory" onclick="switchTab('inventory')">இருப்புப் பொருள்கள் (Inventory)</button>
+      <button id="tabReqForm" class="active" onclick="switchTab('reqForm')">பொருள் கோரிக்கை (Request Form)</button>
+      <button id="tabRequests" onclick="switchTab('requests')">கோரிக்கைகள் (<span id="reqCount">0</span>)</button>
+      <button id="tabIssueLog" onclick="switchTab('issueLog')">Issue Log &amp; பதிவிறக்கம்</button>
+      <button id="tabPrintForm" onclick="switchTab('printForm')">படிவம் அச்சிடு (Print Form)</button>
+      <button id="tabSettings" style="display:none;" onclick="switchTab('settings')">அமைப்புகள் &amp; கடவுச்சொல் (Admin)</button>
+    </div>
+  </aside>
+
+  <div class="mwps-main"></div>
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+      <button type="button" class="mwps-mobile-toggle" onclick="document.getElementById('mwpsSidebar').classList.toggle('open')">☰ Menu</button>
+      <strong style="font-size:16px;">களஞ்சியப் பொருட்கள் விநியோகம்</strong>
+    </div>
+
+    <div class="mwps-kpi-grid no-print">
+      <div class="mwps-kpi-card"><div>கோரிக்கைகள்</div><div id="kpiReqCount" style="font-size:22px;font-weight:700;">—</div></div>
+      <div class="mwps-kpi-card amber"><div>Draft உருப்படிகள்</div><div id="kpiDraftCount" style="font-size:22px;font-weight:700;">—</div></div>
+      <div class="mwps-kpi-card"><div>நிலை</div><div style="font-size:15px;font-weight:600;">Firebase Live</div></div>
     </div>
 
     <!-- Tab 0: Inventory Stock View -->
@@ -7543,7 +7558,7 @@ if (changePassBtn) {
       errEl.textContent = "";
       document.getElementById("loginPasscode").value = "";
       document.getElementById("loginView").style.display = "none";
-      document.getElementById("portalView").style.display = "block";
+      document.getElementById("portalView").style.display = "flex";
       syncLoginTheme(false);
       document.getElementById("logoutBtn").style.display = "inline-block";
       document.getElementById("tabSettings").style.display = currentSession.role === "keeper" ? "inline-block" : "none";
