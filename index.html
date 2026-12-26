@@ -551,11 +551,12 @@ body:not(.login-mode) #loginView,
   <aside class="mwps-sidebar no-print" id="mwpsSidebar">
     <div style="font-weight:700;font-size:15px;line-height:1.35;">MWPSIMS Dashboard</div>
     <div class="tabs" style="display:flex;flex-direction:column;gap:6px;">
-      <button id="tabInventory" onclick="switchTab('inventory')">இருப்புப் பொருள்கள் (Inventory)</button>
-      <button id="tabReqForm" class="active" onclick="switchTab('reqForm')">பொருள் கோரிக்கை (Request Form)</button>
-      <button id="tabRequests" onclick="switchTab('requests')">கோரிக்கைகள் (<span id="reqCount">0</span>)</button>
+      <button id="tabDashboard" onclick="switchTab('dashboard')">Dashboard </button>
+      <button id="tabInventory" onclick="switchTab('inventory')">Inventory</button>
+      <button id="tabReqForm" class="active" onclick="switchTab('reqForm')">Request Form</button>
+      <button id="tabRequests" onclick="switchTab('requests')">கRequest List (<span id="reqCount">0</span>)</button>
       <button id="tabIssueLog" onclick="switchTab('issueLog')">Issue Log &amp; பதிவிறக்கம்</button>
-      <button id="tabPrintForm" onclick="switchTab('printForm')">படிவம் அச்சிடு (Print Form)</button>
+      <button id="tabPrintForm" onclick="switchTab('printForm')">Print Form</button>
       <button id="tabSettings" style="display:none;" onclick="switchTab('settings')">அமைப்புகள் &amp; கடவுச்சொல் (Admin)</button>
     </div>
   </aside>
