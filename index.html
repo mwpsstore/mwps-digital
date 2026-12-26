@@ -8647,6 +8647,32 @@ filterEl.innerHTML =
     </tr>
   `).join('') || `<tr><td colspan="4" style="padding:14px;text-align:center;color:#64748b;">பொருட்கள் ஏதும் பதிவாகவில்லை.</td></tr>`;
 }
+    document.addEventListener("keydown", function (e) {
+  if (e.key !== "Enter") return;
+
+  const loginView = document.getElementById("loginView");
+  const isLoginVisible =
+    loginView &&
+    getComputedStyle(loginView).display !== "none" &&
+    loginView.contains(document.activeElement);
+
+  if (!isLoginVisible) return;
+  if (document.activeElement && document.activeElement.tagName === "BUTTON") return;
+
+  e.preventDefault();
+
+  const loginBtn =
+    document.getElementById("loginBtn") ||
+    [...loginView.querySelectorAll("button")].find(b =>
+      /உள்நுழை|login/i.test(b.textContent)
+    );
+
+  if (loginBtn) {
+    loginBtn.click();
+  } else if (typeof handleLogin === "function") {
+    handleLogin();
+  }
+});
   </script>
   <!-- Add / Edit Inventory Item Modal -->
 <div id="itemModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:9999;align-items:center;justify-content:center;padding:16px;">
