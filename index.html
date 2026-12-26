@@ -429,28 +429,32 @@ section.card {
   .mwps-kpi-grid {
     grid-template-columns: 1fr !important;
   }
-}
-    /* Login / Portal தனித்தனியாகத் தெரிய */
-#loginView[style*="display: none"] {
-  display: none !important;
-}
-
+  /* Login / Portal தனித்தனியாகத் தெரிய */
+body.login-mode #portalView,
 #portalView[style*="display: none"] {
   display: none !important;
 }
 
-/* Portal திறந்திருக்கும்போது மட்டும் flex */
-#portalView.mwps-shell:not([style*="display: none"]) {
-  display: flex !important;
-  align-items: stretch !important;
-  width: 100% !important;
-  overflow-x: hidden !important;
+body:not(.login-mode) #loginView,
+#loginView[style*="display: none"] {
+  display: none !important;
 }
 
-/* நடுப் பட்டை நீக்கம் */
+/* KPI அட்டைகள் மற்றும் நடுப் பட்டை நீக்கம் */
+.mwps-kpi-grid,
+.mwps-kpi-card,
 .mwps-main-topbar,
 .mwps-main > div:first-child:not(.card):not(section) {
   display: none !important;
+}
+
+/* Desktop full-width main area */
+#portalView.mwps-shell:not([style*="display: none"]) {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  overflow-x: hidden !important;
 }
 
 .mwps-main {
@@ -459,15 +463,22 @@ section.card {
   min-width: 0 !important;
   width: auto !important;
   padding: 18px 22px 32px !important;
-}
-
-.mwps-main > section.card,
-.mwps-main > .card {
-  width: 100% !important;
-  max-width: 100% !important;
   margin: 0 !important;
 }
-</style>
+
+@media (max-width: 900px) {
+  #portalView.mwps-shell:not([style*="display: none"]) {
+    flex-direction: column !important;
+  }
+  .mwps-main-topbar {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+}
+}
+    </style>
 </head>
 <body class="login-mode">
   <!-- Top Bar -->
