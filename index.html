@@ -515,6 +515,46 @@ section.card {
   max-width: 100% !important;
   margin: 0 !important;
 }
+/* நடுவில் உள்ள வெற்றுப் பட்டை & தலைப்பு இழுவையை முழுமையாக நீக்க */
+.mwps-main > div:first-child,
+.mwps-main .mwps-kpi-grid,
+.mwps-main .mwps-kpi-card {
+  display: none !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  flex: 0 0 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.mwps-shell {
+  display: flex !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  overflow-x: hidden !important;
+}
+
+.mwps-sidebar {
+  flex: 0 0 250px !important;
+  width: 250px !important;
+  min-width: 250px !important;
+}
+
+.mwps-main {
+  display: block !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  width: auto !important;
+  padding: 18px 22px 32px !important;
+  margin: 0 !important;
+}
+
+.mwps-main > section,
+.mwps-main > .card {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+}
 
 </style>
 </head>
