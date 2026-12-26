@@ -345,6 +345,104 @@ section.card {
     padding: 0;
   }
 }
+    /* Clean Dashboard Override (Pic 2 style) */
+.mwps-shell {
+  display: flex;
+  align-items: stretch;
+  min-height: calc(100vh - 96px);
+  background: #e9eef5;
+}
+
+.mwps-sidebar {
+  width: 250px;
+  min-width: 250px;
+  background: linear-gradient(180deg, #0f294a 0%, #16325b 100%);
+  color: #ffffff;
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 4px 0 18px rgba(15, 23, 42, 0.14);
+}
+
+.mwps-sidebar .tabs {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  border: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.mwps-sidebar .tabs button,
+.mwps-sidebar button {
+  width: 100% !important;
+  text-align: left !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 10px !important;
+  padding: 11px 14px !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+
+.mwps-sidebar .tabs button.active {
+  background: #2563eb !important;
+  border-color: #60a5fa !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35) !important;
+}
+
+.mwps-main {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  width: auto !important;
+  max-width: none !important;
+  padding: 22px 24px 36px !important;
+  background: #eef2f7;
+}
+
+/* KPI cards: horizontal grid, never vertical strips */
+.mwps-kpi-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+  width: 100% !important;
+  margin-bottom: 18px !important;
+}
+
+.mwps-kpi-card {
+  width: 100% !important;
+  min-width: 0 !important;
+  background: #ffffff !important;
+  border-radius: 12px !important;
+  padding: 16px 18px !important;
+  border-left: 4px solid #1d4ed8 !important;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.07) !important;
+}
+
+.mwps-kpi-card.amber {
+  border-left-color: #f59e0b !important;
+}
+
+/* Main content cards inside .mwps-main */
+.mwps-main > section,
+.mwps-main > .card {
+  width: 100% !important;
+  max-width: 100% !important;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.07);
+}
+
+@media (max-width: 900px) {
+  .mwps-kpi-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
 </style>
 </head>
 <body class="login-mode">
