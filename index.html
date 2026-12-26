@@ -468,6 +468,37 @@ body:not(.login-mode) #loginView,
     margin-bottom: 12px;
   }
 }
+  /* நடுவில் உள்ள 'களஞ்சியப் பொருட்கள் விநியோகம்' topbar-ஐ முழுமையாக நீக்க */
+#portalView .mwps-main > div:first-child:not(.card):not(section),
+#portalView .mwps-main-topbar,
+#portalView [style*="margin-bottom:14px"] {
+  display: none !important;
+  width: 0 !important;
+  flex: 0 0 0 !important;
+}
+
+/* Sidebar + Main முழு அகல அமைப்பு */
+#portalView.mwps-shell {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start !important;
+  width: 100% !important;
+}
+
+#portalView .mwps-main {
+  display: block !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  width: auto !important;
+  padding: 18px 22px 32px !important;
+}
+
+#portalView .mwps-main > section,
+#portalView .mwps-main > .card {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+}
 }
     </style>
 </head>
